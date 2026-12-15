@@ -21,14 +21,16 @@ const ZONES: Zone[] = [
 /* ---------- Logo ---------- */
 function Logo() {
   return (
-    <div className="flex flex-col items-center gap-1 text-white">
-      <svg viewBox="0 0 64 64" className="h-14 w-14" aria-hidden="true">
+    <div className="flex flex-col items-center gap-1 text-white max-lg:flex-row max-lg:justify-center max-lg:gap-3">
+      <svg viewBox="0 0 64 64" className="h-14 w-14 max-lg:h-10 max-lg:w-10 max-lg:shrink-0" aria-hidden="true">
         <path d="M32 3 61 32 32 61 3 32Z" fill="none" stroke="currentColor" strokeWidth="3" />
         <path d="M13 32 24 21 32 29 40 21 51 32 32 51Z" fill="currentColor" />
         <path d="M24 21 32 13 40 21 32 29Z" fill="currentColor" opacity="0.55" />
       </svg>
-      <p className="text-xl font-extrabold tracking-wide">MÔ HÌNH VIỆT</p>
-      <p className="text-xs text-white/80">Tiên phong Sáng tạo</p>
+      <div className="flex flex-col items-center gap-1 max-lg:items-start max-lg:gap-0">
+        <p className="text-xl font-extrabold tracking-wide max-lg:text-lg">MÔ HÌNH VIỆT</p>
+        <p className="text-xs text-white/80">Tiên phong Sáng tạo</p>
+      </div>
     </div>
   );
 }
@@ -59,11 +61,19 @@ export default function Welcome() {
         {active && (
           <div
             key={active.id}
-            className="pointer-events-none absolute -translate-y-1/2"
+            className={`pointer-events-none absolute -translate-y-1/2 ${active.x > 60 ? "max-lg:-translate-x-full" : ""}`}
             style={{ left: `${active.x}%`, top: `${active.y}%` }}
           >
-            <span className="absolute -left-1.5 top-1/2 h-3 w-3 -translate-y-1/2 animate-ping rounded-full bg-[#d4a64a]" />
-            <span className="ml-3 block whitespace-nowrap rounded-md border border-white/20 bg-[#26405a]/95 px-3 py-2 text-[11px] font-semibold uppercase text-[#d4a64a] shadow-md sm:text-xs">
+            <span
+              className={`absolute -left-1.5 top-1/2 h-3 w-3 -translate-y-1/2 animate-ping rounded-full bg-[#d4a64a] max-sm:h-2.5 max-sm:w-2.5 ${
+                active.x > 60 ? "max-lg:left-auto max-lg:-right-1.5" : ""
+              }`}
+            />
+            <span
+              className={`ml-3 block whitespace-nowrap rounded-md border border-white/20 bg-[#26405a]/95 px-3 py-2 text-[11px] font-semibold uppercase text-[#d4a64a] shadow-md max-sm:px-2 max-sm:py-1 max-sm:text-[10px] sm:text-xs ${
+                active.x > 60 ? "max-lg:ml-0 max-lg:mr-3" : ""
+              }`}
+            >
               {active.name}
             </span>
           </div>
@@ -71,17 +81,17 @@ export default function Welcome() {
       </div>
 
       {/* Sidebar */}
-      <aside className="flex w-full flex-col gap-3 bg-[#26405a] p-2.5 lg:w-60">
-        <Panel className="px-4 py-5">
+      <aside className="flex w-full flex-col gap-3 bg-[#26405a] p-2.5 max-lg:gap-2 lg:w-60">
+        <Panel className="px-4 py-5 max-lg:py-3">
           <Logo />
         </Panel>
 
-        <Panel className="py-3 text-center">
+        <Panel className="py-3 text-center max-lg:py-2">
           <h2 className="font-bold uppercase text-[#d4a64a]">Dự án tiêu biểu</h2>
         </Panel>
 
-        <Panel className="flex-1 px-6 py-5">
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-1">
+        <Panel className="flex-1 px-6 py-5 max-sm:px-3 max-lg:py-3">
+          <ul className="grid grid-cols-2 gap-3 max-sm:gap-2 sm:grid-cols-4 lg:grid-cols-1">
             {ZONES.map((zone) => {
               const isActive = zone.id === activeId;
               return (
@@ -90,7 +100,7 @@ export default function Welcome() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setActiveId(isActive ? null : zone.id)}
-                    className={`h-9 w-full rounded-full px-3 text-xs font-semibold uppercase transition-colors active:scale-[0.98] ${
+                    className={`h-9 w-full rounded-full px-3 text-xs max-lg:h-11 font-semibold uppercase transition-colors active:scale-[0.98] ${
                       isActive
                         ? "bg-[#d4a64a] text-[#26405a]"
                         : "bg-zinc-200 text-zinc-700 hover:bg-white"
@@ -104,12 +114,12 @@ export default function Welcome() {
           </ul>
         </Panel>
 
-        <Panel className="flex items-center justify-center py-6">
+        <Panel className="flex items-center justify-center py-6 max-lg:py-2">
           <button
             type="button"
             aria-label="Quay lại"
             onClick={() => setActiveId(null)}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#26405a] transition-transform hover:scale-110"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-white max-lg:h-11 max-lg:w-11 text-[#26405a] transition-transform hover:scale-110"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
               <path d="M19 12H5M11 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />

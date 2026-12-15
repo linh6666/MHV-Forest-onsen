@@ -1,8 +1,8 @@
-import Welcome from "@/components/home/welcome";
+import Welcome from "@/components/home";
 
 export default function Home() {
   return (
-    <div className="flex flex-1 items-center justify-center bg-stone-50 px-6 py-10 sm:px-8">
+    <div className="flex flex-1 items-center justify-center bg-white p-0 sm:p-4 lg:p-6">
       <Welcome />
     </div>
   );

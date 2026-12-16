@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { logout } from "@/app/login/actions";
 
 /* ---------- Dữ liệu khu vực ---------- */
@@ -17,7 +17,14 @@ const ZONES: Zone[] = [
   { id: "center-park-2", name: "Center Park 2", x: 81, y: 44 },
   { id: "ciputra-tower", name: "Ciputra Tower", x: 72, y: 22 },
   { id: "dong-do-green", name: "Đông Đô Green", x: 20, y: 66 },
+  { id: "ciputra-tower-2", name: "Ciputra Tower", x: 72, y: 22 },
+  { id: "dong-do-green-2", name: "Đông Đô Green", x: 20, y: 66 },
+   { id: "ciputra-tower-3", name: "Ciputra Tower", x: 72, y: 22 },
+  { id: "dong-do-green-3", name: "Đông Đô Green", x: 20, y: 66 },
 ];
+
+// Số nút hiển thị tối đa trong menu (desktop) trước khi xuất hiện thanh cuộn.
+const VISIBLE_ROWS = 8;
 
 /* ---------- Logo ---------- */
 function Logo() {
@@ -92,7 +99,19 @@ export default function Welcome() {
         </Panel>
 
         <Panel className="flex-1 px-6 py-5 max-sm:px-3 max-lg:py-3">
-          <ul className="grid grid-cols-2 gap-3 max-sm:gap-2 sm:grid-cols-4 lg:grid-cols-1">
+          {/* Danh sách cao tối đa bằng VISIBLE_ROWS nút; nhiều hơn thì cuộn (ẩn thanh cuộn).
+              Số hàng theo số cột: mobile 2 cột, tablet 4 cột, desktop 1 cột.
+              Chiều cao nút: h-11 (2.75rem) dưới lg, h-9 (2.25rem) từ lg. Khoảng cách: gap-2 mobile, gap-3 còn lại. */}
+          <ul
+            style={
+              {
+                "--rows-xs": Math.ceil(VISIBLE_ROWS / 2),
+                "--rows-sm": Math.ceil(VISIBLE_ROWS / 4),
+                "--rows-lg": VISIBLE_ROWS,
+              } as CSSProperties
+            }
+            className="grid grid-cols-2 gap-3 overflow-y-auto [scrollbar-width:none] max-sm:max-h-[calc(var(--rows-xs)_*_2.75rem_+_(var(--rows-xs)_-_1)_*_0.5rem)] max-sm:gap-2 sm:grid-cols-4 sm:max-lg:max-h-[calc(var(--rows-sm)_*_2.75rem_+_(var(--rows-sm)_-_1)_*_0.75rem)] lg:max-h-[calc(var(--rows-lg)_*_2.25rem_+_(var(--rows-lg)_-_1)_*_0.75rem)] lg:grid-cols-1 [&::-webkit-scrollbar]:hidden"
+          >
             {ZONES.map((zone) => {
               const isActive = zone.id === activeId;
               return (

@@ -1,13 +1,6 @@
-import Header from "@/components/header";
-import Welcome from "@/components/home";
+import Landing from "@/components/home/landing";
 
+/* Trang chủ: màn hình chào. Bấm "Bắt đầu" để vào /model-control */
 export default function Home() {
-  return (
-    <>
-      <Header />
-      <div className="flex flex-1 items-center justify-center bg-white p-0 sm:p-4 lg:p-6">
-        <Welcome />
-      </div>
-    </>
-  );
+  return <Landing />;
 }

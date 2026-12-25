@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import "./landing.css";
 
@@ -13,9 +14,12 @@ const LANGUAGES = [
 
 type LangCode = (typeof LANGUAGES)[number]["code"];
 
-/* ---------- Màn hình chào (phủ toàn màn hình, bấm "Bắt đầu" để vào bản đồ) ----------
+/* ---------- Màn hình chào (trang "/"): bấm "Bắt đầu" để vào trang /model-control ----------
    Kích thước, vị trí và hiệu ứng nằm trong landing.css. */
-export default function Landing({ onStart }: { onStart: () => void }) {
+const NEXT_PAGE = "/model-control";
+
+export default function Landing() {
+  const router = useRouter();
   const [lang, setLang] = useState<LangCode>("vi");
   const [leaving, setLeaving] = useState(false);
   const current = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
@@ -25,15 +29,20 @@ export default function Landing({ onStart }: { onStart: () => void }) {
     const html = document.documentElement;
     const prev = html.style.overflow;
     html.style.overflow = "hidden";
+    // Tải trước trang model-control để chuyển trang tức thì
+    router.prefetch(NEXT_PAGE);
     return () => {
       html.style.overflow = prev;
+      // Next.js giữ lại trạng thái trang khi rời đi: đặt lại để lần quay về
+      // (vd. bấm "Thoát" ở model-control) màn hình chào hiện ra bình thường
+      setLeaving(false);
     };
-  }, []);
+  }, [router]);
 
   function handleStart() {
     setLeaving(true);
-    // Đợi hiệu ứng thoát (1,1 giây) xong rồi mới gỡ màn hình chào
-    setTimeout(onStart, 1100);
+    // Chạy hiệu ứng thoát (1,1 giây) rồi chuyển sang trang model-control
+    setTimeout(() => router.push(NEXT_PAGE), 1100);
   }
 
   return (

@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MHV Forest Onsen",
-  description: "MHV Forest Onsen",
+  title: "FO;RE STARLAKE-MODEL CONTROL",
+  description: "FO;RE STARLAKE-MODEL CONTROL",
 };
 
 export const viewport: Viewport = {

@@ -559,7 +559,7 @@
 }
 
 /* ---------- Điện thoại / màn hình nhỏ ---------- */
-@media (max-width: 767px), (max-height: 500px) {
+@media (max-width: 767px) and (orientation: portrait) {
   .mc {
     --u: max(10px, min(0.8333vw, 1.3333dvh));
   }
@@ -646,26 +646,6 @@
   }
 }
 
-/* Điện thoại xoay ngang / màn hình thấp: rút gọn khối giới thiệu */
-@media (max-height: 500px) {
-  .mc-cap p,
-  .mc-stats {
-    display: none;
-  }
-
-  .mc-cap {
-    left: 16px;
-    bottom: 14px;
-  }
-
-  .mc-ttl {
-    margin: 6px 0 0;
-  }
-
-  .mc-fx.word {
-    width: calc(var(--u) * 13);
-  }
-}
 
 /* ---------- Hiệu ứng ---------- */
 @keyframes mc-up {

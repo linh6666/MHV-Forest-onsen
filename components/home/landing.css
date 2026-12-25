@@ -24,7 +24,7 @@
 }
 
 /* Điện thoại (dọc hoặc xoay ngang): giữ cỡ tối thiểu để còn đọc / bấm được */
-@media (max-width: 767px), (max-height: 500px) {
+@media (max-width: 767px) and (orientation: portrait) {
   .splash {
     --u: max(10px, min(0.8333vw, 1.3333dvh));
   }
@@ -228,7 +228,7 @@
 }
 
 /* Điện thoại: chữ không nhỏ hơn mức đọc được, nút ngôn ngữ cao tối thiểu 44px */
-@media (max-width: 767px), (max-height: 500px) {
+@media (max-width: 767px) and (orientation: portrait) {
   #bStart {
     font-size: max(15px, calc(var(--u) * 1.4));
   }

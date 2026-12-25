@@ -10,8 +10,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-nunito);
   --font-mono: var(--font-geist-mono);
-  /* Mốc màn hình đổi logo 2 (dọc) -> logo 1 (ngang) trên màn chào */
-  --breakpoint-logo: 96.4375rem; /* = 1543px */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,28 +23,4 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-nunito), Arial, Helvetica, sans-serif;
-}
-
-/* Hiệu ứng hiện dần từ dưới lên cho màn hình chào */
-@keyframes landing-in {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Vệt sáng chạy ngang qua logo trên màn chào: quét hết rồi lặp lại ngay, không nghỉ */
-@keyframes logo-shine {
-  /* Vệt sáng (giữa dải gradient 250%) vừa chạm mép trái logo ở đầu chu kỳ
-     và vừa rời mép phải ở cuối chu kỳ -> lặp lại liền mạch */
-  from {
-    background-position: 110% 0;
-  }
-  to {
-    background-position: -10% 0;
-  }
 }

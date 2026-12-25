@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { logout } from "@/app/login/actions";
+import Landing from "./landing";
 
 /* ---------- Dữ liệu khu vực ---------- */
 // x, y: vị trí nhãn trên bản đồ, tính theo % chiều rộng / chiều cao ảnh.
@@ -52,8 +52,12 @@ function Panel({ children, className = "" }: { children: ReactNode; className?: 
 export default function Welcome() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const active = ZONES.find((z) => z.id === activeId);
+  // Màn hình chào hiện khi mở trang; bấm "Bắt đầu" thì ẩn đi
+  const [started, setStarted] = useState(false);
 
   return (
+    <>
+    {!started && <Landing onStart={() => setStarted(true)} />}
     <section className="flex w-full max-w-7xl flex-col overflow-hidden shadow-lg lg:flex-row">
       {/* Bản đồ */}
       <div className="relative aspect-video w-full bg-[#2f4a2c] lg:flex-1">
@@ -134,7 +138,7 @@ export default function Welcome() {
           </ul>
         </Panel>
 
-        <Panel className="flex items-center justify-center gap-4 py-6 max-lg:py-2">
+        <Panel className="flex items-center justify-center py-6 max-lg:py-2">
           <button
             type="button"
             aria-label="Quay lại"
@@ -145,22 +149,9 @@ export default function Welcome() {
               <path d="M19 12H5M11 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
-
-          {/* Đăng xuất */}
-          <form action={logout}>
-            <button
-              type="submit"
-              aria-label="Đăng xuất"
-              title="Đăng xuất"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-white max-lg:h-11 max-lg:w-11 text-[#26405a] transition hover:scale-110 hover:bg-[#d4a64a]"
-            >
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11" strokeLinecap="round" strokeLinejoin="round" transform="matrix(-1 0 0 1 24 0)" />
-              </svg>
-            </button>
-          </form>
         </Panel>
       </aside>
     </section>
+    </>
   );
 }

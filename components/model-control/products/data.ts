@@ -52,7 +52,8 @@ export const PRODUCTS: Product[] = [
 
 /* Trạng thái trang Loại hình, cùng quy tắc với trang Phân khu (xem ZoneSelection):
    - Bấm trong nội dung trang (thẻ, zone, bản đồ): mở trang của mục đó, ở cả hai chế độ (openPick).
-   - Bấm ở cột menu: chế độ Đơn mở trang; chế độ Nhiều chỉ bật/tắt dấu tích (toggle...). */
+   - Bấm ở cột menu: chế độ Đơn mở trang; chế độ Nhiều chỉ bật/tắt dấu tích (toggle...).
+     Riêng khi đang ở trang loại hình, chọn mục nào thì trang nhảy theo mục đó. */
 export type ProductSelection = {
   multi: boolean;
   ids: TypeId[]; /* các loại hình đang tích */
@@ -91,15 +92,31 @@ export function openProduct(sel: ProductSelection, p: Product): ProductSelection
   return !sel.multi || sel.ids.includes(p.id) ? next : { ...next, ids: [...sel.ids, p.id] };
 }
 
+/* Vừa bỏ tích mục đang xem: về mục tích gần nhất còn lại, hết mục thì ở nguyên trang */
+function toLastPicked(sel: ProductSelection): ProductSelection {
+  const last = sel.picks.at(-1) ?? PRODUCTS.find((p) => p.id === sel.ids.at(-1))?.items[0];
+  return last ? goToPick(sel, last) : sel;
+}
+
 export function toggleProduct(sel: ProductSelection, p: Product): ProductSelection {
   if (!sel.multi) return productOf(sel.view) === p ? NO_PRODUCT : goToPick(sel, p.items[0]);
-  if (sel.ids.includes(p.id)) return { ...sel, ids: sel.ids.filter((x) => x !== p.id) };
+  const ids = sel.ids.filter((x) => x !== p.id);
+  if (sel.view) {
+    if (sel.ids.includes(p.id) && productOf(sel.view) === p) return toLastPicked({ ...sel, ids });
+    return openProduct(sel, p);
+  }
+  if (sel.ids.includes(p.id)) return { ...sel, ids };
   return { ...sel, ids: [...sel.ids, p.id], open: p.id };
 }
 
 export function togglePick(sel: ProductSelection, pick: PickedType): ProductSelection {
   if (!sel.multi) return isView(sel, pick) ? NO_PRODUCT : goToPick(sel, pick);
-  if (hasPick(sel, pick)) return { ...sel, picks: sel.picks.filter((x) => !same(x, pick)) };
+  const picks = sel.picks.filter((x) => !same(x, pick));
+  if (sel.view) {
+    if (hasPick(sel, pick) && isView(sel, pick)) return toLastPicked({ ...sel, picks });
+    return openPick(sel, pick);
+  }
+  if (hasPick(sel, pick)) return { ...sel, picks };
   return { ...sel, picks: [...sel.picks, pick] };
 }
 

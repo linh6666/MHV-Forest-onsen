@@ -218,7 +218,8 @@ export type ZoneView = { zone: number; id?: TypeId };
 /* Trạng thái trang Phân khu. "Mục đang tích" (ids, types) tách riêng với "trang đang xem" (view):
    - Bấm trong nội dung trang (thẻ, bản đồ): mở trang của mục đó, ở cả hai chế độ (openItem).
    - Bấm ở cột menu: chế độ Đơn (multi = false) mở trang của mục đó;
-     chế độ Nhiều (multi = true) chỉ bật/tắt dấu tích, trang đang xem giữ nguyên (toggle...). */
+     chế độ Nhiều (multi = true) chỉ bật/tắt dấu tích, trang đang xem giữ nguyên (toggle...).
+     Riêng khi đang ở trang loại hình, chọn loại hình nào thì trang nhảy theo loại hình đó (toggleType). */
 export type ZoneSelection = {
   multi: boolean;
   ids: number[]; /* các zone đang tích */
@@ -256,7 +257,16 @@ export function toggleZone(sel: ZoneSelection, id: number): ZoneSelection {
 
 export function toggleType(sel: ZoneSelection, zone: number, id: TypeId): ZoneSelection {
   if (!sel.multi) return sel.view?.zone === zone && sel.view.id === id ? goTo(sel, zone) : goTo(sel, zone, id);
-  if (hasType(sel, zone, id)) return { ...sel, types: sel.types.filter((x) => x.zone !== zone || x.id !== id) };
+  const types = sel.types.filter((x) => x.zone !== zone || x.id !== id);
+  if (sel.view?.id) {
+    /* Bấm lại đúng mục đang xem: bỏ tích và về mục tích gần nhất còn lại (hết mục thì ở nguyên trang) */
+    if (hasType(sel, zone, id) && sel.view.zone === zone && sel.view.id === id) {
+      const last = types.at(-1);
+      return last ? goTo({ ...sel, types }, last.zone, last.id) : { ...sel, types };
+    }
+    return openItem(sel, zone, id);
+  }
+  if (hasType(sel, zone, id)) return { ...sel, types };
   return { ...sel, types: [...sel.types, { zone, id }], open: zone };
 }
 

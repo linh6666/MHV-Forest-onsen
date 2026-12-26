@@ -25,7 +25,12 @@
   height: 100%;
 }
 
-/* Phối cảnh: ảnh phủ kín khung, giữ nguyên tỉ lệ (cắt bớt mép) để ký hiệu theo % luôn đúng chỗ */
+/* Phối cảnh: khung rộng thì ảnh phủ kín; luôn giữ nguyên tỉ lệ để ký hiệu theo % đúng chỗ */
+/* Nền sáng của mặt bằng không được lộ thành vệt ở mép ảnh */
+.zones-map:has(.zones-photo) {
+  background: #0a312c;
+}
+
 .zones-photo {
   position: absolute;
   inset: 0;
@@ -40,6 +45,24 @@
   width: max(100cqw, calc(100cqh * 2304 / 1382));
   aspect-ratio: 2304 / 1382;
   translate: -50% -50%;
+}
+
+/* Nền mờ phía sau, chỉ lộ ra khi khung hẹp */
+.zones-photo > .back {
+  position: absolute;
+  inset: -80px; /* đẩy mép mờ ra ngoài khung */
+  filter: blur(32px) brightness(0.5);
+}
+
+.zones-photo > .back img {
+  object-fit: cover;
+}
+
+/* Khung hẹp: thấy trọn cả tấm ảnh ở giữa, trên dưới là nền mờ */
+@container (max-aspect-ratio: 4/3) {
+  .zones-photo-box {
+    width: 100cqw;
+  }
 }
 
 .zones-mark {

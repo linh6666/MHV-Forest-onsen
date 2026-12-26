@@ -72,6 +72,9 @@ export default function ZonesMap({ lang, sel, onSel, view, onView }: ZonesMapPro
         </>
       ) : (
         <div className="zones-photo">
+          <div className="back" aria-hidden>
+            <Image src="/img/Introduce.jpg" alt="" fill sizes="100vw" />
+          </div>
           <div className="zones-photo-box">
             <Image src="/img/Introduce.jpg" alt="FO;RES Starlake" fill sizes="100vw" />
             {ZONES.map((z) => {

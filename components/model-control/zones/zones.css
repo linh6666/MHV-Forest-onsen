@@ -25,8 +25,73 @@
   height: 100%;
 }
 
+/* Phối cảnh: ảnh phủ kín khung, giữ nguyên tỉ lệ (cắt bớt mép) để ký hiệu theo % luôn đúng chỗ */
 .zones-photo {
-  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+.zones-photo-box {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, calc(100cqh * 2304 / 1382));
+  aspect-ratio: 2304 / 1382;
+  translate: -50% -50%;
+}
+
+.zones-mark {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--u) * 0.4);
+  translate: -50% calc(var(--u) * -1.95); /* tâm vòng tròn nằm đúng toạ độ */
+}
+
+.zones-mark i {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 3.9);
+  height: calc(var(--u) * 3.9);
+  border: 1px solid var(--sand);
+  border-radius: 50%;
+  background: rgba(0, 40, 36, 0.78);
+  color: #fff;
+  font-size: calc(var(--u) * 1.6);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.zones-mark span {
+  padding: calc(var(--u) * 0.35) calc(var(--u) * 0.8);
+  border: 1px solid transparent;
+  background: var(--fern);
+  color: #fff;
+  font-size: calc(var(--u) * 0.8);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.zones-mark:hover i {
+  background: var(--fern);
+}
+
+.zones-mark.on {
+  z-index: 1;
+}
+
+.zones-mark.on i {
+  background: var(--metal);
+  color: var(--fern);
+}
+
+.zones-mark.on span {
+  border-color: var(--sand);
+  background: #8e5143;
 }
 
 .zones-area {
@@ -115,7 +180,7 @@
   height: calc(var(--u) * 2.6);
   border: 1px solid #ccd3cf;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.85);
   color: #566b67;
   font-size: calc(var(--u) * 0.72);
   font-weight: 600;
@@ -276,6 +341,23 @@
   font-weight: 500;
 }
 
+.zones-head select {
+  min-height: calc(var(--u) * 2.9);
+  margin-left: calc(var(--u) * 0.6);
+  padding: 0 calc(var(--u) * 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 2px;
+  background: rgba(10, 49, 44, 0.55);
+  color: #fff;
+  font-size: calc(var(--u) * 0.88);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zones-head option {
+  background: var(--fern);
+}
+
 .zones-head svg {
   width: calc(var(--u) * 1);
   height: calc(var(--u) * 1);
@@ -297,7 +379,7 @@
   white-space: nowrap;
 }
 
-.mc-bar.is-zones {
+.mc-bar.is-zones:not(.is-type) {
   background: none;
 }
 
@@ -314,13 +396,25 @@
 
 .zones-item {
   margin-bottom: calc(var(--u) * 0.3);
+}
+
+.zones-row {
+  display: flex;
   border: 1px solid var(--line);
   border-radius: 2px;
 }
 
-.zones-item.on {
-  border-color: var(--line-2);
-  background: rgba(255, 255, 255, 0.06);
+.zones-item.on .zones-row {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.zones-item.open .zones-row {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: #1d332e;
+}
+
+.zones-item.on.open .zones-row {
+  border-color: #c38d74;
 }
 
 .zones-item button {
@@ -342,30 +436,63 @@
   border-radius: 50%;
 }
 
-.zones-item.on i {
+.zones-item.on .zones-row i,
+.zones-item li.on i {
   border-color: var(--sand);
   background: var(--sand);
+  box-shadow: 0 0 calc(var(--u) * 0.7) rgba(230, 180, 160, 0.55);
+}
+
+.zones-item .arrow {
+  justify-content: center;
+  width: calc(var(--u) * 3.2);
+  padding: 0;
 }
 
 .zones-item svg {
   width: calc(var(--u) * 0.85);
   height: calc(var(--u) * 0.85);
-  margin-left: auto;
   color: var(--mute);
   transition: rotate 0.3s var(--ease);
 }
 
-.zones-item.on svg {
+.zones-item.open svg {
+  color: var(--paper);
   rotate: 180deg;
 }
 
 .zones-item ul {
   margin: 0;
-  padding: 0 calc(var(--u) * 1) calc(var(--u) * 0.7) calc(var(--u) * 2.5);
-  color: #b9c8c4;
-  font-size: calc(var(--u) * 0.85);
-  line-height: 1.7;
+  padding: 0 0 0 calc(var(--u) * 1.2); /* thụt trái, mép phải thẳng hàng với nút zone */
   list-style: none;
+}
+
+.zones-item li {
+  margin-top: calc(var(--u) * 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+.zones-item li.cur {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.zones-item li button {
+  min-height: calc(var(--u) * 2.4);
+  padding: 0 calc(var(--u) * 1);
+  font-size: calc(var(--u) * 0.88);
+  text-align: left;
+}
+
+.zones-item li i {
+  flex: none;
+  margin-right: calc(var(--u) * 0.85);
+}
+
+.zones-item li small {
+  margin-left: auto;
+  color: var(--mute);
+  font-size: calc(var(--u) * 0.72);
 }
 
 /* ---------- Điện thoại dọc: thanh công cụ hai hàng, nội dung cuộn dọc ---------- */
@@ -384,6 +511,19 @@
   .mc-sub.zones-side {
     min-height: auto;
     overflow: visible; /* cả cột menu cuộn, danh sách không bị ép mất chiều cao */
+  }
+
+  /* Ảnh nhỏ: ký hiệu gọn lại, chỉ còn số để không đè nhau */
+  .zones-mark {
+    translate: -50% -14px;
+  }
+  .zones-mark i {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+  .zones-mark span {
+    display: none;
   }
 
   .zones-view button {

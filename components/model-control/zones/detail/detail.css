@@ -1,0 +1,129 @@
+/* Trang chi tiết zone — bố cục chung lấy từ zones.css */
+.zone-detail > small {
+  color: var(--sand);
+  font-size: calc(var(--u) * 0.8);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.zone-detail h2 {
+  margin-top: calc(var(--u) * 0.4);
+  line-height: 1.08;
+}
+
+.zone-detail h3 {
+  margin: calc(var(--u) * 0.2) 0 calc(var(--u) * 0.7);
+  color: var(--sand);
+  font-size: calc(var(--u) * 0.82);
+  font-weight: 600;
+}
+
+.zone-detail h2 + h3 {
+  margin-top: calc(var(--u) * 1.4); /* zone chưa có mô tả */
+}
+
+.zone-type {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--u) * 1.1);
+  margin-bottom: calc(var(--u) * 0.6);
+  padding: calc(var(--u) * 0.6);
+  border: 1px solid rgba(230, 180, 160, 0.3);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  text-align: left;
+  transition:
+    background 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+
+.zone-type:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.zone-type.on {
+  border-color: var(--sand);
+  background: rgba(230, 180, 160, 0.2);
+}
+
+.zone-type .pic {
+  position: relative;
+  flex: none;
+  width: calc(var(--u) * 5.7);
+  height: calc(var(--u) * 4);
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1); /* loại hình chưa có ảnh */
+}
+
+.zone-type img,
+.zone-pic img {
+  object-fit: cover;
+}
+
+.zone-type .txt {
+  flex: 1;
+  min-width: 0;
+}
+
+.zone-type b {
+  display: block;
+  font-size: calc(var(--u) * 1.2);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.zone-type em {
+  display: block;
+  color: #dbe3e0;
+  font-size: calc(var(--u) * 0.9);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.zone-type svg {
+  flex: none;
+  width: calc(var(--u) * 0.9);
+  height: calc(var(--u) * 0.9);
+  margin-right: calc(var(--u) * 0.4);
+  color: var(--sand);
+}
+
+.zone-pic {
+  position: relative;
+  flex: 1 0 calc(var(--u) * 14);
+  max-height: calc(var(--u) * 26);
+  margin: calc(var(--u) * 1.6) 0 0;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.zone-pic span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: calc(var(--u) * 2) calc(var(--u) * 0.9) calc(var(--u) * 0.7);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  font-size: calc(var(--u) * 0.72);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.zone-pic img {
+  transition: scale 0.5s var(--ease);
+}
+
+.zone-pic:hover img {
+  scale: 1.04;
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .zone-pic {
+    flex: none;
+    height: 220px;
+    max-height: none;
+  }
+}

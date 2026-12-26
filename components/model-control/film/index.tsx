@@ -33,7 +33,6 @@ export default function Film({ lang, onClose }: PageProps) {
         title={t.title}
         allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
         referrerPolicy="strict-origin-when-cross-origin"
-        allowFullScreen
       />
       <span className="film-badge">{t.badge}</span>
       <button type="button" className="film-x" onClick={onClose} aria-label={t.close} title={t.close}>

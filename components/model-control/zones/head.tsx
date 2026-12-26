@@ -1,10 +1,10 @@
 import type { Lang } from "../types";
-import { setMulti, type ZoneSelection } from "./data";
+import { TYPE_NAMES, ZONES, goTo, setMulti, type TypeId, type ZoneSelection } from "./data";
 
-const T: Record<Lang, Record<"back" | "title" | "mode" | "one" | "many", string>> = {
-  vi: { back: "Quay lại", title: "Phân khu", mode: "Kiểu chọn", one: "Đơn", many: "Nhiều" },
-  en: { back: "Back", title: "Zones", mode: "Selection mode", one: "Single", many: "Multi" },
-  ko: { back: "뒤로", title: "구역", mode: "선택 방식", one: "단일", many: "다중" },
+const T: Record<Lang, Record<"back" | "title" | "pick" | "mode" | "one" | "many", string>> = {
+  vi: { back: "Quay lại", title: "Phân khu", pick: "Chọn loại hình", mode: "Kiểu chọn", one: "Đơn", many: "Nhiều" },
+  en: { back: "Back", title: "Zones", pick: "Choose a type", mode: "Selection mode", one: "Single", many: "Multi" },
+  ko: { back: "뒤로", title: "구역", pick: "상품 유형 선택", mode: "선택 방식", one: "단일", many: "다중" },
 };
 
 type ZonesHeadProps = {
@@ -17,6 +17,8 @@ type ZonesHeadProps = {
 /* Phần đầu trang Phân khu, đặt trong thanh công cụ */
 export default function ZonesHead({ lang, sel, onSel, onBack }: ZonesHeadProps) {
   const t = T[lang];
+  const zone = ZONES.find((z) => z.id === sel.view?.zone);
+  const typeId = sel.view?.id;
 
   return (
     <>
@@ -27,8 +29,47 @@ export default function ZonesHead({ lang, sel, onSel, onBack }: ZonesHeadProps) 
           </svg>
           {t.back}
         </button>
-        <i>02</i>
-        <h1>{t.title}</h1>
+        {zone ? (
+          <>
+            <select
+              aria-label={t.title}
+              value={zone.id}
+              onChange={(e) => {
+                /* Đang xem loại hình thì giữ loại hình đó nếu zone mới cũng có */
+                const next = ZONES.find((z) => z.id === Number(e.target.value));
+                if (!next) return;
+                const same = next.types.some((x) => x.id === typeId);
+                onSel(goTo(sel, next.id, same ? typeId : undefined));
+              }}
+            >
+              {ZONES.map((z) => (
+                <option key={z.id} value={z.id}>
+                  Zone {z.id}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label={t.pick}
+              value={typeId ?? ""}
+              onChange={(e) => {
+                const id = e.target.value as TypeId | "";
+                onSel(goTo(sel, zone.id, id || undefined));
+              }}
+            >
+              <option value="">{t.pick}</option>
+              {zone.types.map((type) => (
+                <option key={type.id} value={type.id}>
+                  {TYPE_NAMES[lang][type.id]}
+                </option>
+              ))}
+            </select>
+          </>
+        ) : (
+          <>
+            <i>02</i>
+            <h1>{t.title}</h1>
+          </>
+        )}
       </div>
 
       <div className="mc-seg" role="group" aria-label={t.mode}>

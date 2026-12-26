@@ -16,7 +16,7 @@ import Modal from "./modal";
 import Products from "./products";
 import type { Lang, PageProps } from "./types";
 import Zones from "./zones";
-import { NO_ZONE } from "./zones/data";
+import { NO_ZONE, stepBack } from "./zones/data";
 import ZonesHead from "./zones/head";
 import ZonesSide from "./zones/side";
 import "./model-control.css";
@@ -173,8 +173,9 @@ export default function ModelControl() {
   };
 
   const back = () => {
+    const prev = stepBack(zones);
     if (pin) setPin(null);
-    else if (zones.ids.length) setZones({ ...zones, ids: [] });
+    else if (prev) setZones(prev);
     else if (page !== 0) go(0);
     else exit();
   };
@@ -206,7 +207,7 @@ export default function ModelControl() {
 
         {/* Thanh công cụ (ẩn khi xem phim để không che video) */}
         {page !== FILM_PAGE && (
-          <div className={`mc-bar${page === ZONES_PAGE ? " is-zones" : ""}`}>
+          <div className={`mc-bar${page === ZONES_PAGE ? " is-zones" : ""}${zones.view?.id ? " is-type" : ""}`}>
             {page === ZONES_PAGE && (
               <ZonesHead lang={lang} sel={zones} onSel={setZones} onBack={back} />
             )}

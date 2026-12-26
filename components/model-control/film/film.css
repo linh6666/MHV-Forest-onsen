@@ -1,0 +1,54 @@
+/* Trang phim — dùng đơn vị --u và màu của .mc */
+.film {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+
+.film iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.film-badge {
+  position: absolute;
+  top: calc(var(--u) * 1.6);
+  left: calc(var(--u) * 1.6);
+  max-width: calc(100% - var(--u) * 3.2 - 64px); /* chừa chỗ cho nút X */
+  padding: max(6px, calc(var(--u) * 0.6)) max(12px, calc(var(--u) * 1.1));
+  border: 1px solid var(--sand);
+  border-radius: 999px;
+  background: var(--fern);
+  color: #fff;
+  font-size: max(13px, calc(var(--u) * 0.95));
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  pointer-events: none; /* không chặn thao tác lên video */
+}
+
+.film-x {
+  position: absolute;
+  top: calc(var(--u) * 1.6);
+  right: calc(var(--u) * 1.6);
+  display: grid;
+  place-items: center;
+  width: max(44px, calc(var(--u) * 2.8));
+  height: max(44px, calc(var(--u) * 2.8));
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.6);
+  color: #fff;
+  transition: background 0.3s var(--ease);
+}
+
+.film-x:hover {
+  background: rgba(20, 20, 20, 0.85);
+}
+
+.film-x svg {
+  width: 50%;
+  height: 50%;
+}

@@ -187,52 +187,54 @@ export default function ModelControl() {
         {page === 0 ? (
           <Introduce lang={lang} pin={pin} onPin={setPin} />
         ) : (
-          <Page lang={lang} />
+          <Page lang={lang} onClose={() => setPage(0)} />
         )}
 
-        {/* Thanh công cụ */}
-        <div className="mc-bar">
-          <div className="mc-seg" role="group" aria-label="Language">
-            {LANGS.map((l) => (
-              <button
-                key={l.id}
-                type="button"
-                className={lang === l.id ? "on" : undefined}
-                aria-pressed={lang === l.id}
-                onClick={() => setLang(l.id)}
-              >
-                <Flag lang={l.id} />
-                {l.label}
-              </button>
-            ))}
+        {/* Thanh công cụ (ẩn khi xem phim để không che video) */}
+        {page !== FILM_PAGE && (
+          <div className="mc-bar">
+            <div className="mc-seg" role="group" aria-label="Language">
+              {LANGS.map((l) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  className={lang === l.id ? "on" : undefined}
+                  aria-pressed={lang === l.id}
+                  onClick={() => setLang(l.id)}
+                >
+                  <Flag lang={l.id} />
+                  {l.label}
+                </button>
+              ))}
+            </div>
+
+            <button type="button" className="mc-tool" onClick={toggleFull} aria-pressed={isFull}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+                {isFull ? (
+                  <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+                ) : (
+                  <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                )}
+              </svg>
+              <span>{isFull ? t.unfull : t.full}</span>
+            </button>
+
+            <button type="button" className="mc-tool" onClick={() => setAdminOpen(true)} aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+              </svg>
+              <span>{t.acc}</span>
+            </button>
+
+            <button type="button" className="mc-tool" onClick={exit}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+                <path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10" />
+              </svg>
+              <span>{t.exit}</span>
+            </button>
           </div>
-
-          <button type="button" className="mc-tool" onClick={toggleFull} aria-pressed={isFull}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-              {isFull ? (
-                <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
-              ) : (
-                <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
-              )}
-            </svg>
-            <span>{isFull ? t.unfull : t.full}</span>
-          </button>
-
-          <button type="button" className="mc-tool" onClick={() => setAdminOpen(true)} aria-haspopup="dialog">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-            </svg>
-            <span>{t.acc}</span>
-          </button>
-
-          <button type="button" className="mc-tool" onClick={exit}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-              <path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10" />
-            </svg>
-            <span>{t.exit}</span>
-          </button>
-        </div>
+        )}
       </main>
 
       {/* ===== Cột menu ===== */}

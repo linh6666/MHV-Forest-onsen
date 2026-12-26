@@ -8,7 +8,7 @@ export type ZoneType = {
   units?: number; /* số căn */
   area?: string; /* diện tích, m² */
   towers?: number; /* số toà */
-  floors?: number; /* số tầng */
+  floors?: number | string; /* số tầng, có thể là khoảng "10–25" */
 };
 
 export type Zone = {
@@ -108,7 +108,7 @@ export const ZONES: Zone[] = [
     name: "Metropolitan Green Haven",
     phase: 1,
     color: "#d99a80",
-    types: [{ id: "shophouse", units: 129, area: "102 – 228" }, { id: "townhouse" }, { id: "semi" }, { id: "highrise" }],
+    types: [{ id: "shophouse", units: 129, area: "102 – 228" }, { id: "townhouse", units: 333 }, { id: "semi", units: 58 }, { id: "highrise" }],
     photo: "/img/zones/zone-2-aerial.jpg",
     aerial: "/img/zones/zone-2-aerial.jpg",
     x: 484.8,
@@ -142,7 +142,7 @@ export const ZONES: Zone[] = [
     name: "The Aqua Retreat",
     phase: 2,
     color: "#5f7b9a",
-    types: [{ id: "shophouse", units: 98, area: "108 – 184" }, { id: "detached" }, { id: "social" }],
+    types: [{ id: "shophouse", units: 98, area: "108 – 184" }, { id: "detached", units: 348, area: "153 – 397" }, { id: "social" }],
     photo: "/img/zones/zone-4-aerial.jpg",
     aerial: "/img/zones/zone-4-aerial.jpg",
     x: 414.5,

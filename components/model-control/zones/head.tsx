@@ -1,10 +1,11 @@
 import type { Lang } from "../types";
 import { TYPE_NAMES, ZONES, goTo, setMulti, type TypeId, type ZoneSelection } from "./data";
+import ModeSwitch from "./mode";
 
-const T: Record<Lang, Record<"back" | "title" | "pick" | "mode" | "one" | "many", string>> = {
-  vi: { back: "Quay lại", title: "Phân khu", pick: "Chọn loại hình", mode: "Kiểu chọn", one: "Đơn", many: "Nhiều" },
-  en: { back: "Back", title: "Zones", pick: "Choose a type", mode: "Selection mode", one: "Single", many: "Multi" },
-  ko: { back: "뒤로", title: "구역", pick: "상품 유형 선택", mode: "선택 방식", one: "단일", many: "다중" },
+const T: Record<Lang, Record<"back" | "title" | "pick", string>> = {
+  vi: { back: "Quay lại", title: "Phân khu", pick: "Chọn loại hình" },
+  en: { back: "Back", title: "Zones", pick: "Choose a type" },
+  ko: { back: "뒤로", title: "구역", pick: "상품 유형 선택" },
 };
 
 type ZonesHeadProps = {
@@ -72,32 +73,7 @@ export default function ZonesHead({ lang, sel, onSel, onBack }: ZonesHeadProps) 
         )}
       </div>
 
-      <div className="mc-seg" role="group" aria-label={t.mode}>
-        <button
-          type="button"
-          className={sel.multi ? undefined : "on"}
-          aria-pressed={!sel.multi}
-          onClick={() => onSel(setMulti(sel, false))}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-            <circle cx="12" cy="12" r="4.5" />
-          </svg>
-          {t.one}
-        </button>
-        <button
-          type="button"
-          className={sel.multi ? "on" : undefined}
-          aria-pressed={sel.multi}
-          onClick={() => onSel(setMulti(sel, true))}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-            <circle cx="6" cy="12" r="3.5" />
-            <circle cx="17" cy="6" r="3.5" />
-            <circle cx="17" cy="18" r="3.5" />
-          </svg>
-          {t.many}
-        </button>
-      </div>
+      <ModeSwitch lang={lang} multi={sel.multi} onMulti={(multi) => onSel(setMulti(sel, multi))} />
     </>
   );
 }

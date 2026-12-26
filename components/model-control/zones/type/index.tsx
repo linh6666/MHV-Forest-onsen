@@ -8,10 +8,8 @@ import {
   TYPE_NAMES,
   ZONES,
   countLabel,
-  openItem,
   type Gallery,
   type PickedType,
-  type ZoneSelection,
 } from "../data";
 import PhotoView from "../photo";
 import "./type.css";
@@ -65,12 +63,11 @@ const T: Record<
 type TypePageProps = {
   lang: Lang;
   picked: PickedType;
-  sel: ZoneSelection;
-  onSel: (sel: ZoneSelection) => void;
+  onZone: (zone: number) => void; /* bấm thẻ của một zone khác */
 };
 
 /* Trang một loại hình trong zone: hình ảnh, số liệu, so sánh giữa các zone và vị trí */
-export default function TypePage({ lang, picked, sel, onSel }: TypePageProps) {
+export default function TypePage({ lang, picked, onZone }: TypePageProps) {
   const [tab, setTab] = useState<Tab>("view");
   const [index, setIndex] = useState(0);
   /* Khung xem lớn đang mở của zone nào; chuyển sang zone khác thì tự đóng */
@@ -206,7 +203,7 @@ export default function TypePage({ lang, picked, sel, onSel }: TypePageProps) {
                     type="button"
                     className={on ? "on" : undefined}
                     aria-current={on ? "true" : undefined}
-                    onClick={() => onSel(openItem(sel, z.id, picked.id))}
+                    onClick={() => onZone(z.id)}
                   >
                     <b>Zone {z.id}</b>
                     <span>{countLabel(lang, other)}</span>

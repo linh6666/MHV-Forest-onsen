@@ -40,7 +40,14 @@ export default function Zones({ lang, sel, onSel }: ZonesProps) {
   const typeId = sel.view?.id;
 
   if (zone && typeId)
-    return <TypePage key={typeId} lang={lang} picked={{ zone: zone.id, id: typeId }} sel={sel} onSel={onSel} />;
+    return (
+      <TypePage
+        key={typeId}
+        lang={lang}
+        picked={{ zone: zone.id, id: typeId }}
+        onZone={(id) => onSel(openItem(sel, id, typeId))}
+      />
+    );
   if (zone) return <ZoneDetail lang={lang} zone={zone} sel={sel} onSel={onSel} />;
 
   return (

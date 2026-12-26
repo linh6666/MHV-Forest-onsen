@@ -14,6 +14,9 @@ import LightEffects from "./light-effects";
 import LightingModes from "./lighting-modes";
 import Modal from "./modal";
 import Products from "./products";
+import { NO_PRODUCT, stepBack as stepBackProduct } from "./products/data";
+import ProductsHead from "./products/head";
+import ProductsSide from "./products/side";
 import type { Lang, PageProps } from "./types";
 import Zones from "./zones";
 import { NO_ZONE, stepBack } from "./zones/data";
@@ -78,10 +81,10 @@ const T = {
 /* Trang "Xem phim dự án" — mở bằng nút riêng, nằm ngoài danh sách nav (0–7) */
 const FILM_PAGE = 8;
 const ZONES_PAGE = 1;
+const PRODUCTS_PAGE = 2;
 
-/* Nội dung từng trang theo số trang; trang 0 (Introduce) và 1 (Zones) hiển thị riêng vì dùng chung lựa chọn với khung ngoài */
+/* Nội dung từng trang theo số trang; trang 0 (Introduce), 1 (Zones) và 2 (Products) hiển thị riêng vì dùng chung lựa chọn với khung ngoài */
 const PAGES: Record<number, ComponentType<PageProps>> = {
-  2: Products,
   3: Amenities,
   4: LightEffects,
   5: Gallery,
@@ -136,6 +139,7 @@ export default function ModelControl() {
   const [page, setPage] = useState(0);
   const [pin, setPin] = useState<string | null>(null);
   const [zones, setZones] = useState(NO_ZONE);
+  const [products, setProducts] = useState(NO_PRODUCT);
   const [lights, setLights] = useState<"on" | "off">("on");
   const [isFull, setIsFull] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
@@ -170,12 +174,15 @@ export default function ModelControl() {
     setPage(next);
     setPin(null);
     setZones(NO_ZONE);
+    setProducts(NO_PRODUCT);
   };
 
   const back = () => {
     const prev = stepBack(zones);
+    const prevProduct = stepBackProduct(products);
     if (pin) setPin(null);
     else if (prev) setZones(prev);
+    else if (prevProduct) setProducts(prevProduct);
     else if (page !== 0) go(0);
     else exit();
   };
@@ -201,15 +208,20 @@ export default function ModelControl() {
           <Introduce lang={lang} pin={pin} onPin={setPin} />
         ) : page === ZONES_PAGE ? (
           <Zones lang={lang} sel={zones} onSel={setZones} />
+        ) : page === PRODUCTS_PAGE ? (
+          <Products lang={lang} sel={products} onSel={setProducts} />
         ) : (
           <Page lang={lang} onClose={() => go(0)} />
         )}
 
         {/* Thanh công cụ (ẩn khi xem phim để không che video) */}
         {page !== FILM_PAGE && (
-          <div className={`mc-bar${page === ZONES_PAGE ? " is-zones" : ""}${zones.view?.id ? " is-type" : ""}`}>
+          <div className={`mc-bar${page === ZONES_PAGE || page === PRODUCTS_PAGE ? " is-zones" : ""}${zones.view?.id || products.view ? " is-type" : ""}`}>
             {page === ZONES_PAGE && (
               <ZonesHead lang={lang} sel={zones} onSel={setZones} onBack={back} />
+            )}
+            {page === PRODUCTS_PAGE && (
+              <ProductsHead lang={lang} sel={products} onSel={setProducts} onBack={back} />
             )}
 
             <div className="mc-seg" role="group" aria-label="Language">
@@ -285,6 +297,8 @@ export default function ModelControl() {
 
         {page === ZONES_PAGE ? (
           <ZonesSide lang={lang} sel={zones} onSel={setZones} />
+        ) : page === PRODUCTS_PAGE ? (
+          <ProductsSide lang={lang} sel={products} onSel={setProducts} />
         ) : (
           <>
             <div className="mc-sub">

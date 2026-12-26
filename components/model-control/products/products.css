@@ -1,0 +1,152 @@
+/* Trang Loại hình sản phẩm — khung, bản đồ và cột thông tin dùng chung lớp .zones */
+.products .zones-map {
+  background: #ecefed; /* trùng màu nền của ảnh mặt bằng */
+}
+
+.products .zones-info p {
+  margin-bottom: calc(var(--u) * 1.2);
+}
+
+/* ---------- Khối nhà trên mặt bằng ---------- */
+.products-block {
+  fill: #ecefed;
+  fill-opacity: 0;
+  stroke: var(--fern);
+  stroke-width: 0;
+  stroke-linejoin: round;
+  cursor: pointer;
+  outline: none;
+  transition: fill-opacity 0.3s var(--ease);
+}
+
+.products-block:hover,
+.products-block:focus-visible,
+.products-block.on {
+  stroke-width: 2;
+}
+
+/* Khi có mục được tích: làm mờ các khối còn lại */
+.picked .products-block:not(.on, :hover) {
+  fill-opacity: 0.72;
+}
+
+/* ---------- Thẻ loại hình ---------- */
+.products-card {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--u) * 1.15);
+  margin-bottom: calc(var(--u) * 0.55);
+  padding: calc(var(--u) * 0.7);
+  border: 1px solid rgba(230, 180, 160, 0.3);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: background 0.3s var(--ease);
+}
+
+.products-card:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.products-card.on {
+  border-color: var(--c);
+  background: rgba(255, 255, 255, 0.17);
+}
+
+.products-card .pic {
+  position: relative;
+  flex: none;
+  width: calc(var(--u) * 7.15);
+  height: calc(var(--u) * 6.4);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.products-card .pic img {
+  object-fit: cover;
+}
+
+.products-card .txt {
+  flex: 1;
+  min-width: 0;
+}
+
+.products-card .name {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.55);
+  font-size: calc(var(--u) * 1.35);
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.products-card .name::before {
+  content: "";
+  flex: none;
+  width: calc(var(--u) * 0.98);
+  height: calc(var(--u) * 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: var(--c);
+}
+
+.products-card .name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.products-card em {
+  display: block;
+  color: #dbe3e0;
+  font-size: calc(var(--u) * 0.95);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.products-card .tags {
+  position: relative; /* nằm trên vùng bấm của cả thẻ */
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 0.28);
+  width: fit-content;
+  margin-top: calc(var(--u) * 0.45);
+  margin-right: calc(var(--u) * -1.6);
+}
+
+.products-card .tags button {
+  min-height: calc(var(--u) * 1.65);
+  padding: 0 calc(var(--u) * 0.6);
+  border: 1px solid rgba(230, 180, 160, 0.5);
+  border-radius: 999px;
+  font-size: calc(var(--u) * 0.76);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.products-card .tags button:hover,
+.products-card .tags button.on {
+  border-color: var(--sand);
+  background: var(--sand);
+  color: var(--fern);
+}
+
+.products-card > svg {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--u) * 0.7);
+  width: calc(var(--u) * 0.85);
+  height: calc(var(--u) * 0.85);
+  translate: 0 -50%;
+  color: var(--sand);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .products-card .tags button {
+    min-height: 28px;
+    padding: 0 10px;
+  }
+}

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
+import Modal from "./modal";
 import "./model-control.css";
 
 type Lang = "vi" | "en" | "ko";
@@ -189,6 +190,7 @@ export default function ModelControl() {
   const [pin, setPin] = useState<string | null>(null);
   const [lights, setLights] = useState<"on" | "off">("on");
   const [isFull, setIsFull] = useState(false);
+  const [adminOpen, setAdminOpen] = useState(false);
   const t = T[lang];
 
   /* Khoá cuộn trang khi ở giao diện toàn màn hình */
@@ -305,7 +307,7 @@ export default function ModelControl() {
             <span>{isFull ? t.unfull : t.full}</span>
           </button>
 
-          <button type="button" className="mc-tool">
+          <button type="button" className="mc-tool" onClick={() => setAdminOpen(true)} aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
               <circle cx="12" cy="8" r="4" />
               <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
@@ -383,6 +385,8 @@ export default function ModelControl() {
           </button>
         </div>
       </aside>
+
+      <Modal open={adminOpen} onClose={() => setAdminOpen(false)} lang={lang} />
     </div>
   );
 }

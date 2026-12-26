@@ -21,6 +21,9 @@ const T: Record<Lang, { k: string; p: string; stats: string[] }> = {
   },
 };
 
+/* Trên điện thoại: nhãn sát mép quay vào trong, nhãn trung tâm thương mại lùi sang trái để không bị ghim bên cạnh che */
+const EDGE: Record<string, string> = { lt1: " edge-l", th: " edge-l", lt2: " edge-r", mall: " edge-m" };
+
 const STATS = ["04", "04", "96", "1.402", "25F"];
 
 type IntroduceProps = {
@@ -40,7 +43,7 @@ export default function Introduce({ lang, pin, onPin }: IntroduceProps) {
           <button
             key={id}
             type="button"
-            className={`mc-pin ${dir}${pin === id ? " on" : ""}`}
+            className={`mc-pin ${dir}${EDGE[id] ?? ""}${pin === id ? " on" : ""}`}
             style={{ left: `${(x / IMG_W) * 100}%`, top: `${(y / IMG_H) * 100}%` } as CSSProperties}
             aria-pressed={pin === id}
             onClick={() => onPin(pin === id ? null : id)}

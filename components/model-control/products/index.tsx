@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { Lang } from "../types";
-import { MAP_H, MAP_W, TYPE_NAMES, factLabel, type PickedType } from "../zones/data";
+import { MAP_H, MAP_VIEW, MAP_W, TYPE_NAMES, factLabel, type PickedType } from "../zones/data";
 import TypePage from "../zones/type";
 import { BLOCKS } from "./blocks";
 import { PRODUCTS, hasPick, openPick, openProduct, productOf, type ProductSelection } from "./data";
@@ -51,8 +51,8 @@ export default function Products({ lang, sel, onSel }: ProductsProps) {
     <section className="zones products">
       <div className="zones-map">
         <svg
-          viewBox={`0 0 ${MAP_W} ${MAP_H}`}
-          preserveAspectRatio="xMidYMid slice"
+          viewBox={MAP_VIEW}
+          preserveAspectRatio="xMidYMid meet"
           role="group"
           aria-label={t.map}
           className={BLOCKS.some(isOn) ? "picked" : undefined}

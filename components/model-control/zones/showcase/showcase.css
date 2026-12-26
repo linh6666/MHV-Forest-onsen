@@ -306,7 +306,7 @@
 }
 
 /* ---------- Điện thoại dọc: xếp dọc và cuộn ---------- */
-@media (max-width: 767px) and (orientation: portrait) {
+@media (max-width: 1600px) and (max-aspect-ratio: 6/5) {
   .type-page {
     display: block;
     padding-top: 88px;

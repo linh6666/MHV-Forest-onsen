@@ -215,7 +215,7 @@
   object-fit: cover;
 }
 
-@media (max-width: 767px) and (orientation: portrait) {
+@media (max-width: 1600px) and (max-aspect-ratio: 6/5) {
   .amen-card {
     min-height: 44px;
   }

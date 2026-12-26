@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useCallback, useState, type ReactNode } from "react";
 import type { Lang } from "../../types";
-import { MAP_H, MAP_W } from "../data";
+import { MAP_VIEW } from "../data";
 import PhotoView from "../photo";
 import "./showcase.css";
 
@@ -39,14 +39,8 @@ export default function Showcase({ lang, place, kicker, name, desc, tabs, short,
   const photo = photos[index];
   const zoomPhoto = () => setBox({ kind: "photo", place });
 
-  /* slice: phủ kín ô nhỏ; meet: hiện trọn bản đồ khi phóng to */
-  const mapSvg = (fit: "slice" | "meet") => (
-    <svg
-      viewBox={`0 0 ${MAP_W} ${MAP_H}`}
-      preserveAspectRatio={`xMidYMid ${fit}`}
-      role="img"
-      aria-label={`${t.map}: ${place}`}
-    >
+  const mapSvg = (
+    <svg viewBox={MAP_VIEW} preserveAspectRatio="xMidYMid meet" role="img" aria-label={`${t.map}: ${place}`}>
       {map}
     </svg>
   );
@@ -115,7 +109,7 @@ export default function Showcase({ lang, place, kicker, name, desc, tabs, short,
           <div className="type-data">{children}</div>
 
           <button type="button" className="type-map" onClick={() => setBox({ kind: "map", place })} title={t.zoom}>
-            {mapSvg("slice")}
+            {mapSvg}
             <i>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
                 <path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" />
@@ -129,7 +123,7 @@ export default function Showcase({ lang, place, kicker, name, desc, tabs, short,
       {box?.place === place &&
         (box.kind === "map" ? (
           <PhotoView lang={lang} caption={`${t.map} — ${place}`} onClose={closeBox}>
-            {mapSvg("meet")}
+            {mapSvg}
           </PhotoView>
         ) : (
           <PhotoView lang={lang} caption={name} photos={photos} index={index} onIndex={setIndex} onClose={closeBox} />

@@ -94,7 +94,7 @@
   }
 }
 
-@media (max-width: 767px) and (orientation: portrait) {
+@media (max-width: 1600px) and (max-aspect-ratio: 6/5) {
   .photo-view .frame {
     inset: 72px 12px 48px;
   }

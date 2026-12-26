@@ -77,6 +77,10 @@ export const TYPE_INFO: Partial<
 export const MAP_W = 1190;
 export const MAP_H = 806;
 
+/* Vùng bản đồ luôn phải thấy đủ (trọn dự án, bỏ bớt lề trống hai bên). Dùng với preserveAspectRatio "xMidYMid meet":
+   khung rộng thì vừa theo chiều cao, khung hẹp thì tự thu nhỏ chứ không cắt mất hai bên */
+export const MAP_VIEW = `160 0 870 ${MAP_H}`;
+
 /* Dòng nguồn ở góc bản đồ */
 export const MAP_CAPTION: Record<Lang, string> = {
   vi: "Mặt bằng: FO;RES Starlake Masterplan · QHCT 1/500",

@@ -1,5 +1,5 @@
 import type { Lang } from "../types";
-import { MAP_CAPTION, MAP_H, MAP_W } from "../zones/data";
+import { MAP_CAPTION, MAP_H, MAP_VIEW, MAP_W } from "../zones/data";
 import { BLOCKS } from "./blocks";
 import { GROUPS, LABELS, itemName, openView, type AmenitySelection } from "./data";
 import LitPlan from "./lit";
@@ -37,7 +37,7 @@ export default function AmenitiesMap({ lang, sel, onSel }: AmenitiesMapProps) {
 
   return (
     <div className="zones-map">
-      <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} preserveAspectRatio="xMidYMid slice" role="group" aria-label={t.map}>
+      <svg viewBox={MAP_VIEW} preserveAspectRatio="xMidYMid meet" role="group" aria-label={t.map}>
         {soft ? (
           <LitPlan lit={lit} />
         ) : (

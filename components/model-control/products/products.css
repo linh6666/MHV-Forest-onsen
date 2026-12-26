@@ -144,7 +144,7 @@
   pointer-events: none;
 }
 
-@media (max-width: 767px) and (orientation: portrait) {
+@media (max-width: 1600px) and (max-aspect-ratio: 6/5) {
   .products-card .tags button {
     min-height: 28px;
     padding: 0 10px;

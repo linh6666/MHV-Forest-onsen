@@ -186,7 +186,7 @@
   color: var(--sand);
 }
 
-@media (max-width: 767px) and (orientation: portrait) {
+@media (max-width: 1600px) and (max-aspect-ratio: 6/5) {
   .mc-bar.is-zones.is-dark {
     background: #001a17;
   }

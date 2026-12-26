@@ -1,0 +1,46 @@
+/* Thẻ chế độ chiếu sáng — khung trang dùng chung với Hiệu ứng ánh sáng (light-effects.css) */
+.mode-card {
+  display: grid;
+  flex: none;
+  grid-template-columns: calc(var(--u) * 2) calc(var(--u) * 5.9) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--u) * 1.25);
+  min-height: calc(var(--u) * 4.95);
+  margin-bottom: calc(var(--u) * 0.72);
+  padding: calc(var(--u) * 0.8) calc(var(--u) * 1.5);
+  border: 1px solid rgba(230, 180, 160, 0.24);
+  border-radius: 2px;
+  text-align: left;
+  transition: background 0.3s var(--ease);
+}
+
+.mode-card:hover {
+  background: #0a2320;
+}
+
+.mode-card.on {
+  border-color: var(--sand);
+  background: rgba(230, 180, 160, 0.16);
+}
+
+.mode-card svg {
+  width: calc(var(--u) * 2);
+  height: calc(var(--u) * 2);
+  color: var(--sand);
+}
+
+.mode-card b {
+  font-size: calc(var(--u) * 1.32);
+  font-weight: 600;
+}
+
+.mode-card em {
+  color: #85a39b;
+  font-size: calc(var(--u) * 0.88);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.mode-card.on em {
+  color: #dbe3e0;
+}

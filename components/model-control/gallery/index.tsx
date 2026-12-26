@@ -37,7 +37,7 @@ export default function Gallery({ lang, view, onView }: GalleryProps) {
 
         {PHOTOS.map((p, i) => (
           <button key={p.name} type="button" className="gallery-item" onClick={() => setIndex(i)}>
-            <Image src={p.tile} alt="" fill sizes="(max-width: 767px) 50vw, 22vw" />
+            <Image src={p.tile} alt="" fill sizes="(max-width: 1100px) 50vw, 22vw" />
             <span>{p.name}</span>
           </button>
         ))}

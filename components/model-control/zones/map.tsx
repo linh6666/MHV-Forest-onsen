@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { Lang } from "../types";
-import { MAP_CAPTION, MAP_H, MAP_W, ZONES, openItem, type ZoneSelection } from "./data";
+import { MAP_CAPTION, MAP_H, MAP_VIEW, MAP_W, ZONES, openItem, type ZoneSelection } from "./data";
 
 export type MapView = "plan" | "view";
 
@@ -36,7 +36,7 @@ export default function ZonesMap({ lang, sel, onSel, view, onView }: ZonesMapPro
     <div className="zones-map">
       {view === "plan" ? (
         <>
-          <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} preserveAspectRatio="xMidYMid slice" role="group" aria-label={t.plan}>
+          <svg viewBox={MAP_VIEW} preserveAspectRatio="xMidYMid meet" role="group" aria-label={t.plan}>
             <image href="/img/zones-masterplan.png" width={MAP_W} height={MAP_H} />
             {ZONES.map((z) => {
               const on = sel.ids.includes(z.id);

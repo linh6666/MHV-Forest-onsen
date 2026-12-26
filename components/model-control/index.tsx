@@ -19,6 +19,8 @@ import LightEffects from "./light-effects";
 import type { EffectId } from "./light-effects/data";
 import LightEffectsSide from "./light-effects/side";
 import LightingModes from "./lighting-modes";
+import type { ModeId } from "./lighting-modes/data";
+import LightingModesSide from "./lighting-modes/side";
 import Modal from "./modal";
 import PageHead from "./page-head";
 import Products from "./products";
@@ -93,11 +95,11 @@ const PRODUCTS_PAGE = 2;
 const AMENITIES_PAGE = 3;
 const EFFECTS_PAGE = 4;
 const GALLERY_PAGE = 5;
+const MODES_PAGE = 7;
 
-/* Nội dung từng trang theo số trang; các trang 0–5 (Introduce, Zones, Products, Amenities, LightEffects, Gallery) hiển thị riêng vì dùng chung lựa chọn với khung ngoài */
+/* Nội dung từng trang theo số trang; các trang 0–5 và 7 (Introduce, Zones, Products, Amenities, LightEffects, Gallery, LightingModes) hiển thị riêng vì dùng chung lựa chọn với khung ngoài */
 const PAGES: Record<number, ComponentType<PageProps>> = {
   6: Guide,
-  7: LightingModes,
   [FILM_PAGE]: Film,
 };
 
@@ -150,6 +152,7 @@ export default function ModelControl() {
   const [products, setProducts] = useState(NO_PRODUCT);
   const [amenities, setAmenities] = useState(NO_AMENITY);
   const [effect, setEffect] = useState<EffectId | null>(null);
+  const [mode, setMode] = useState<ModeId | null>(null);
   const [gallery, setGallery] = useState<GalleryView>("photos");
   const [lights, setLights] = useState<"on" | "off">("on");
   const [isFull, setIsFull] = useState(false);
@@ -158,7 +161,8 @@ export default function ModelControl() {
   const Page = PAGES[page];
   const isFilm = page === FILM_PAGE || gallery === "video";
   /* Các trang có phần đầu trang riêng trong thanh công cụ */
-  const hasHead = page >= ZONES_PAGE && page <= GALLERY_PAGE;
+  const hasHead = (page >= ZONES_PAGE && page <= GALLERY_PAGE) || page === MODES_PAGE;
+  const isDark = page === EFFECTS_PAGE || page === MODES_PAGE;
 
   /* Khoá cuộn trang khi ở giao diện toàn màn hình */
   useEffect(() => {
@@ -191,6 +195,7 @@ export default function ModelControl() {
     setProducts(NO_PRODUCT);
     setAmenities(NO_AMENITY);
     setEffect(null);
+    setMode(null);
     setGallery("photos");
   };
 
@@ -203,6 +208,7 @@ export default function ModelControl() {
     else if (prevProduct) setProducts(prevProduct);
     else if (prevAmenity) setAmenities(prevAmenity);
     else if (effect) setEffect(null);
+    else if (mode) setMode(null);
     else if (gallery === "video") setGallery("photos");
     else if (page !== 0) go(0);
     else exit();
@@ -237,13 +243,15 @@ export default function ModelControl() {
           <LightEffects lang={lang} effect={effect} onEffect={setEffect} lightsOn={lights === "on"} />
         ) : page === GALLERY_PAGE ? (
           <Gallery lang={lang} view={gallery} onView={setGallery} />
+        ) : page === MODES_PAGE ? (
+          <LightingModes lang={lang} mode={mode} onMode={setMode} lightsOn={lights === "on"} />
         ) : (
           <Page lang={lang} onClose={() => go(0)} />
         )}
 
         {/* Thanh công cụ (ẩn khi xem phim để không che video) */}
         {!isFilm && (
-          <div className={`mc-bar${hasHead ? " is-zones" : ""}${page >= EFFECTS_PAGE ? " is-wide" : ""}${page === EFFECTS_PAGE ? " is-dark" : ""}${zones.view?.id || products.view || amenities.view?.item ? " is-type" : ""}`}>
+          <div className={`mc-bar${hasHead ? " is-zones" : ""}${hasHead && page >= EFFECTS_PAGE ? " is-wide" : ""}${isDark ? " is-dark" : ""}${zones.view?.id || products.view || amenities.view?.item ? " is-type" : ""}`}>
             {page === ZONES_PAGE && (
               <ZonesHead lang={lang} sel={zones} onSel={setZones} onBack={back} />
             )}
@@ -253,7 +261,7 @@ export default function ModelControl() {
             {page === AMENITIES_PAGE && (
               <AmenitiesHead lang={lang} sel={amenities} onSel={setAmenities} onBack={back} />
             )}
-            {(page === EFFECTS_PAGE || page === GALLERY_PAGE) && (
+            {(isDark || page === GALLERY_PAGE) && (
               <PageHead num={page + 1} title={t.nav[page]} back={t.back} onBack={back} />
             )}
 
@@ -338,6 +346,8 @@ export default function ModelControl() {
           <LightEffectsSide lang={lang} effect={effect} onEffect={setEffect} />
         ) : page === GALLERY_PAGE ? (
           <GallerySide lang={lang} view={gallery} onView={setGallery} />
+        ) : page === MODES_PAGE ? (
+          <LightingModesSide lang={lang} mode={mode} onMode={setMode} />
         ) : (
           <>
             <div className="mc-sub">

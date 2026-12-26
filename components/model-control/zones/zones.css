@@ -502,7 +502,7 @@
 }
 
 /* ---------- Điện thoại dọc: thanh công cụ hai hàng, nội dung cuộn dọc ---------- */
-@media (max-width: 767px) and (orientation: portrait) {
+@media (max-width: 1600px) and (max-aspect-ratio: 6/5) {
   .zones {
     display: block;
     padding: 96px 16px 16px;
@@ -510,7 +510,8 @@
   }
 
   .zones-map {
-    aspect-ratio: 1.15;
+    /* luôn thấy trọn bản đồ, không phải cuộn (112px: thanh trên và lề) */
+    height: min(calc((100vw - 32px) / 1.15), calc(var(--view) - 112px));
     margin-bottom: 16px;
   }
 
@@ -557,5 +558,12 @@
 
   .mc-bar.is-zones .flag {
     display: none; /* đủ chỗ cho các nút nằm trên một hàng */
+  }
+}
+
+/* Điện thoại nhỏ: các nút vẫn nằm trên một hàng */
+@media (max-width: 380px) {
+  .mc-bar.is-zones {
+    gap: 8px 5px;
   }
 }

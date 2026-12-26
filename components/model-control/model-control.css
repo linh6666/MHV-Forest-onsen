@@ -47,10 +47,12 @@
 
 /* Ảnh luôn phủ kín (giống object-fit: cover) để điểm ghim theo % ảnh luôn đúng chỗ */
 .mc-abox {
+  /* Khung hẹp: dịch ảnh để cụm điểm ghim (tâm ở 44,6% ảnh) nằm giữa, nhưng không để hở mép */
+  --w: max(100cqw, calc(100cqh * 2304 / 1382));
   position: absolute;
-  left: 50%;
+  left: calc(50% + min(var(--w) * 0.054 - var(--push, 0px), (var(--w) - 100cqw) / 2));
   top: 50%;
-  width: max(100cqw, calc(100cqh * 2304 / 1382));
+  width: var(--w);
   height: max(100cqh, calc(100cqw * 1382 / 2304));
   translate: -50% -50%;
 }
@@ -565,7 +567,7 @@
 }
 
 /* ---------- Điện thoại / màn hình nhỏ ---------- */
-@media (max-width: 767px) and (orientation: portrait) {
+@media (max-width: 1600px) and (max-aspect-ratio: 6/5) {
   .mc {
     --u: max(10px, min(0.8333vw, 1.3333dvh));
   }
@@ -578,6 +580,10 @@
   }
   .mc-side::-webkit-scrollbar {
     display: none;
+  }
+  .mc-sub {
+    min-height: auto;
+    overflow: visible; /* không bị ép làm nút phim đè lên chữ */
   }
 
   /* Ghim gọn hơn để nhãn không chồng lên nhau */
@@ -612,10 +618,11 @@
 }
 
 /* Điện thoại dọc: ảnh ở trên, menu ở dưới (cuộn được) */
-@media (max-width: 767px) and (orientation: portrait) {
+@media (max-width: 1600px) and (max-aspect-ratio: 6/5) {
   .mc {
     grid-template-columns: 1fr;
-    grid-template-rows: 58dvh minmax(0, 1fr);
+    --view: 58dvh; /* chiều cao phần ảnh/bản đồ */
+    grid-template-rows: var(--view) minmax(0, 1fr);
   }
 
   .mc-side {
@@ -652,6 +659,34 @@
   }
 }
 
+/* Điện thoại dọc: nhãn ở hai mép quay vào trong để không bị cắt */
+@media (max-width: 500px) and (max-aspect-ratio: 6/5) {
+  .mc {
+    --view: 52dvh;
+  }
+
+  .mc-abox {
+    --push: 18px;
+  }
+
+  .mc-pin.edge-l span {
+    left: -6px;
+    transform: none;
+  }
+
+  .mc-pin.edge-m span {
+    left: auto;
+    right: -34px;
+    transform: none;
+  }
+
+  .mc-pin.edge-r span {
+    top: auto;
+    bottom: 8px;
+    left: 0;
+    transform: translateX(-50%);
+  }
+}
 
 /* ---------- Hiệu ứng ---------- */
 @keyframes mc-up {

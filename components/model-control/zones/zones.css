@@ -388,7 +388,7 @@
 }
 
 /* Nút Toàn màn hình chỉ còn biểu tượng để đủ chỗ cho phần đầu trang (trang không có nút Đơn/Nhiều thì vẫn đủ chỗ) */
-.mc-bar.is-zones:not(.is-dark) .mc-tool.full span {
+.mc-bar.is-zones:not(.is-wide) .mc-tool.full span {
   display: none;
 }
 
@@ -495,7 +495,7 @@
   margin-right: calc(var(--u) * 0.85);
 }
 
-.zones-item li small {
+.zones-item small {
   margin-left: auto;
   color: var(--mute);
   font-size: calc(var(--u) * 0.72);

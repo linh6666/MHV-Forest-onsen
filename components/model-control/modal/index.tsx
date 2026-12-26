@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, type FormEvent } from "react";
+import type { Lang } from "../types";
 import "./modal.css";
-
-type Lang = "vi" | "en" | "ko";
 
 type ModalProps = {
   open: boolean;

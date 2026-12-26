@@ -2,69 +2,21 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type ComponentType } from "react";
+import Amenities from "./amenities";
+import Film from "./film";
+import Fx from "./fx";
+import Gallery from "./gallery";
+import Guide from "./guide";
+import Introduce from "./introduce";
+import { IMG_H, IMG_W, PIN_NAMES } from "./introduce/pins";
+import LightEffects from "./light-effects";
+import LightingModes from "./lighting-modes";
 import Modal from "./modal";
+import Products from "./products";
+import type { Lang, PageProps } from "./types";
+import Zones from "./zones";
 import "./model-control.css";
-
-type Lang = "vi" | "en" | "ko";
-type Dir = "u" | "d" | "r" | "l";
-
-/* Kích thước gốc của ảnh phối cảnh — toạ độ điểm ghim tính theo ảnh này */
-const IMG_W = 2304;
-const IMG_H = 1382;
-
-/* [mã, x, y, hướng nhãn]  — u: trên, d: dưới, r: phải, l: trái */
-const PINS: [string, number, number, Dir][] = [
-  ["lt1", 565, 470, "u"],
-  ["th", 535, 665, "d"],
-  ["sh", 800, 622, "d"],
-  ["dv", 1130, 520, "u"],
-  ["res", 1055, 655, "u"],
-  ["banquet", 1410, 655, "u"],
-  ["mall", 1240, 722, "d"],
-  ["hotel", 1398, 778, "d"],
-  ["lt2", 1518, 770, "r"],
-  ["sdv", 1125, 894, "r"],
-];
-
-const PIN_NAMES: Record<Lang, Record<string, string>> = {
-  vi: {
-    lt1: "Landmark Tower 1",
-    th: "Nhà phố",
-    sh: "Shophouse",
-    dv: "Biệt thự đơn lập",
-    res: "Căn hộ cao tầng",
-    banquet: "Royal Banquet",
-    mall: "Trung tâm thương mại",
-    hotel: "Khách sạn",
-    lt2: "Landmark Tower 2",
-    sdv: "Biệt thự song lập",
-  },
-  en: {
-    lt1: "Landmark Tower 1",
-    th: "Townhouse",
-    sh: "Shophouse",
-    dv: "Detached Villa",
-    res: "High-rise Apartment",
-    banquet: "Royal Banquet",
-    mall: "Shopping Mall",
-    hotel: "Hotel",
-    lt2: "Landmark Tower 2",
-    sdv: "Semi-detached Villa",
-  },
-  ko: {
-    lt1: "랜드마크 타워 1",
-    th: "타운하우스",
-    sh: "샵하우스",
-    dv: "단독 빌라",
-    res: "고층 아파트",
-    banquet: "로열 연회장",
-    mall: "쇼핑몰",
-    hotel: "호텔",
-    lt2: "랜드마크 타워 2",
-    sdv: "듀플렉스 빌라",
-  },
-};
 
 const T = {
   vi: {
@@ -86,10 +38,6 @@ const T = {
     film: "Xem phim dự án",
     lamp: "Đèn mô hình",
     back: "Quay lại",
-    k: "Hưng Yên · Việt Nam",
-    p: "Cả đô thị như một “Cung điện hiện đại” — mái hiên, tường bao, sân trong và vườn của kiến trúc cung đình được chuyển hoá thành trật tự đô thị mới, mang hồn vương triều Trần giữa lòng Hưng Yên.",
-    stats: ["Phân khu", "Làng chủ đề", "Hecta", "Căn thấp tầng", "Landmark Tower"],
-    todo: "Nội dung đang được cập nhật.",
   },
   en: {
     nav: [
@@ -110,10 +58,6 @@ const T = {
     film: "Watch the film",
     lamp: "Model lights",
     back: "Back",
-    k: "Hung Yen · Vietnam",
-    p: "A whole city composed like a “modern Cung điện” — palace eaves, walls, courtyards and gardens translated into a new urban order, carrying the spirit of the Trần dynasty into Hung Yen.",
-    stats: ["Zones", "Themed villages", "Hectares", "Low-rise units", "Landmark Tower"],
-    todo: "Content coming soon.",
   },
   ko: {
     nav: ["프로젝트 소개", "구역", "상품 유형", "편의시설", "조명 연출", "갤러리", "사용 안내", "조명 모드"],
@@ -125,14 +69,23 @@ const T = {
     film: "프로젝트 영상 보기",
     lamp: "모형 조명",
     back: "뒤로",
-    k: "흥옌 · 베트남",
-    p: "도시 전체를 ‘현대의 궁전’처럼 구성했습니다 — 궁궐 건축의 처마, 담장, 안뜰과 정원을 새로운 도시 질서로 옮겨 흥옌의 중심에 쩐 왕조의 정신을 담았습니다.",
-    stats: ["구역", "테마 빌리지", "헥타르", "저층 세대", "랜드마크 타워"],
-    todo: "콘텐츠 준비 중입니다.",
   },
 } satisfies Record<Lang, unknown>;
 
-const STATS = ["04", "04", "96", "1.402", "25F"];
+/* Trang "Xem phim dự án" — mở bằng nút riêng, nằm ngoài danh sách nav (0–7) */
+const FILM_PAGE = 8;
+
+/* Nội dung từng trang theo số trang; trang 0 (Introduce) hiển thị riêng vì cần điểm ghim */
+const PAGES: Record<number, ComponentType<PageProps>> = {
+  1: Zones,
+  2: Products,
+  3: Amenities,
+  4: LightEffects,
+  5: Gallery,
+  6: Guide,
+  7: LightingModes,
+  [FILM_PAGE]: Film,
+};
 
 const LANGS: { id: Lang; label: string }[] = [
   { id: "vi", label: "VI" },
@@ -174,15 +127,6 @@ function Flag({ lang }: { lang: Lang }) {
   );
 }
 
-/* Logo có dải màu chạy (dùng mask SVG) */
-function Fx({ kind, label }: { kind: "word" | "stack"; label: string }) {
-  return (
-    <span className={`mc-fx ${kind}`} role="img" aria-label={label}>
-      <i />
-    </span>
-  );
-}
-
 export default function ModelControl() {
   const router = useRouter();
   const [lang, setLang] = useState<Lang>("vi");
@@ -192,6 +136,7 @@ export default function ModelControl() {
   const [isFull, setIsFull] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
   const t = T[lang];
+  const Page = PAGES[page];
 
   /* Khoá cuộn trang khi ở giao diện toàn màn hình */
   useEffect(() => {
@@ -240,43 +185,9 @@ export default function ModelControl() {
         <div className="mc-shade" />
 
         {page === 0 ? (
-          <>
-            <div className="mc-abox pins">
-              {PINS.map(([id, x, y, dir]) => (
-                <button
-                  key={id}
-                  type="button"
-                  className={`mc-pin ${dir}${pin === id ? " on" : ""}`}
-                  style={{ left: `${(x / IMG_W) * 100}%`, top: `${(y / IMG_H) * 100}%` } as CSSProperties}
-                  aria-pressed={pin === id}
-                  onClick={() => setPin((p) => (p === id ? null : id))}
-                >
-                  <span>{PIN_NAMES[lang][id]}</span>
-                </button>
-              ))}
-            </div>
-
-            <section className="mc-cap" key={lang}>
-              <div className="mc-k">{t.k}</div>
-              <h1 className="mc-ttl">
-                <Fx kind="word" label="FO;RES Starlake" />
-              </h1>
-              <p>{t.p}</p>
-              <div className="mc-stats">
-                {STATS.map((v, i) => (
-                  <div className="mc-stat" key={i}>
-                    <b>{v}</b>
-                    <span>{t.stats[i]}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </>
+          <Introduce lang={lang} pin={pin} onPin={setPin} />
         ) : (
-          <section className="mc-todo">
-            <h2>{t.nav[page]}</h2>
-            <p>{t.todo}</p>
-          </section>
+          <Page lang={lang} />
         )}
 
         {/* Thanh công cụ */}
@@ -353,7 +264,15 @@ export default function ModelControl() {
           <p className="mc-hint">{pin ? PIN_NAMES[lang][pin] : t.hint}</p>
         </div>
 
-        <button type="button" className="mc-film">
+        <button
+          type="button"
+          className={`mc-film${page === FILM_PAGE ? " cur" : ""}`}
+          aria-current={page === FILM_PAGE ? "page" : undefined}
+          onClick={() => {
+            setPage(FILM_PAGE);
+            setPin(null);
+          }}
+        >
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <path d="M6 3.5v17L21 12z" />
           </svg>

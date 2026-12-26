@@ -1,0 +1,222 @@
+/* Trang Tiện ích — khung, bản đồ và cột thông tin dùng chung lớp .zones */
+.amenities .zones-map {
+  background: #ecefed; /* trùng màu nền của ảnh mặt bằng */
+}
+
+.amenities .zones-info p {
+  margin-bottom: calc(var(--u) * 1.2);
+}
+
+/* ---------- Mặt bằng ---------- */
+.amen-veil {
+  fill: #ecefed;
+  fill-opacity: 0.74;
+  pointer-events: none;
+}
+
+.amen-block {
+  fill: transparent;
+  stroke: var(--fern);
+  stroke-width: 0;
+  stroke-linejoin: round;
+  cursor: pointer;
+  outline: none;
+}
+
+.amen-block:hover,
+.amen-block:focus-visible,
+.amen-block.on {
+  stroke-width: 1.2;
+}
+
+.amen-label {
+  pointer-events: none;
+}
+
+.amen-label rect {
+  fill: #12312b;
+}
+
+.amen-label text {
+  fill: #fff;
+  font-size: 9px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+
+/* ---------- Thẻ nhóm tiện ích ---------- */
+.amen-card {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--u) * 1.05);
+  min-height: calc(var(--u) * 2.86);
+  margin-bottom: calc(var(--u) * 0.55);
+  padding: calc(var(--u) * 0.55) calc(var(--u) * 1.05);
+  border: 1px solid rgba(230, 180, 160, 0.3);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  text-align: left;
+  transition: background 0.3s var(--ease);
+}
+
+.amen-card:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.amen-card.on {
+  border-color: var(--c);
+  background: rgba(255, 255, 255, 0.17);
+}
+
+.amen-card i {
+  flex: none;
+  width: calc(var(--u) * 1.05);
+  height: calc(var(--u) * 1.05);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: var(--c);
+}
+
+.amen-card span {
+  flex: 1;
+  min-width: 0;
+}
+
+.amen-card b {
+  display: block;
+  font-size: calc(var(--u) * 1.05);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.amen-card em {
+  display: block;
+  margin: calc(var(--u) * 0.15) calc(var(--u) * 1.2) calc(var(--u) * 0.15) 0;
+  color: #dbe3e0;
+  font-size: calc(var(--u) * 0.8);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.amen-card svg {
+  flex: none;
+  width: calc(var(--u) * 0.8);
+  height: calc(var(--u) * 0.8);
+  color: var(--sand);
+}
+
+/* ---------- Trang chi tiết một nhóm ---------- */
+.amenities.soft .zones-map {
+  background: #edf1ee; /* trùng màu nền của ảnh mặt bằng nhạt */
+}
+
+.amen-lit {
+  mix-blend-mode: multiply; /* vẫn thấy hồ nước, công trình bên dưới */
+  pointer-events: none;
+}
+
+.soft .amen-block {
+  stroke-width: 0;
+}
+
+.soft .amen-block:focus-visible {
+  stroke-width: 1.5;
+}
+
+.amen-legend {
+  position: absolute;
+  left: calc(var(--u) * 1.25);
+  bottom: calc(var(--u) * 0.9);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.55);
+  padding: calc(var(--u) * 0.45) calc(var(--u) * 1);
+  border: 1px solid #ccd3cf;
+  border-radius: 2px;
+  background: #f6f7f5;
+  color: #566b67;
+  font-size: calc(var(--u) * 0.78);
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.amen-legend i {
+  width: calc(var(--u) * 0.85);
+  height: calc(var(--u) * 0.85);
+}
+
+.amen-detail small {
+  color: var(--sand);
+  font-size: calc(var(--u) * 0.8);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.amenities .amen-detail h2 {
+  margin: calc(var(--u) * 0.35) 0 calc(var(--u) * 1.2);
+  line-height: 1.2;
+}
+
+.amenities .amen-detail p {
+  margin-top: calc(var(--u) * -0.3);
+}
+
+.amen-item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--u) * 1.05);
+  margin-bottom: calc(var(--u) * 0.6);
+  padding: calc(var(--u) * 0.55);
+  border: 1px solid rgba(230, 180, 160, 0.3);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  text-align: left;
+  transition: background 0.3s var(--ease);
+}
+
+.amen-item:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.amen-item.on {
+  border-color: var(--sand);
+  background: rgba(230, 180, 160, 0.2);
+}
+
+.amen-item .pic {
+  position: relative;
+  flex: none;
+  width: calc(var(--u) * 5.6);
+  height: calc(var(--u) * 4);
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1); /* hạng mục chưa có ảnh */
+}
+
+.amen-item b {
+  flex: 1;
+  min-width: 0;
+  font-size: calc(var(--u) * 1.2);
+  font-weight: 600;
+}
+
+.amen-item svg {
+  flex: none;
+  width: calc(var(--u) * 0.85);
+  height: calc(var(--u) * 0.85);
+  margin-right: calc(var(--u) * 0.2);
+  color: var(--sand);
+}
+
+.amen-detail img {
+  object-fit: cover;
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .amen-card {
+    min-height: 44px;
+  }
+}

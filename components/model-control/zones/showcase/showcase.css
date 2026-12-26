@@ -1,4 +1,4 @@
-/* Trang loại hình — dùng đơn vị --u và màu của .mc */
+/* Khung trang giới thiệu (loại hình, hạng mục tiện ích) — dùng đơn vị --u và màu của .mc */
 .type-page {
   position: absolute;
   inset: 0;
@@ -236,6 +236,23 @@
   color: var(--sand);
 }
 
+.type-data > p {
+  max-width: calc(var(--u) * 35);
+  margin: calc(var(--u) * 1.3) 0 0;
+  font-size: calc(var(--u) * 1.3);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Bảng thấp cho trang ít số liệu, ảnh được cao hơn */
+.type-page.short {
+  grid-template-rows: minmax(0, 1fr) calc(var(--u) * 17.6);
+}
+
+.short .type-tabs {
+  min-width: 0;
+}
+
 /* ---------- Vị trí ---------- */
 .type-map {
   position: relative;
@@ -331,6 +348,11 @@
   .type-intro p,
   .type-zones button {
     max-width: none;
+    font-size: 14px;
+  }
+
+  .type-data > p {
+    margin: 0;
     font-size: 14px;
   }
 

@@ -4,6 +4,9 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ComponentType } from "react";
 import Amenities from "./amenities";
+import { NO_AMENITY, stepBack as stepBackAmenity } from "./amenities/data";
+import AmenitiesHead from "./amenities/head";
+import AmenitiesSide from "./amenities/side";
 import Film from "./film";
 import Fx from "./fx";
 import Gallery from "./gallery";
@@ -11,6 +14,9 @@ import Guide from "./guide";
 import Introduce from "./introduce";
 import { IMG_H, IMG_W, PIN_NAMES } from "./introduce/pins";
 import LightEffects from "./light-effects";
+import type { EffectId } from "./light-effects/data";
+import LightEffectsHead from "./light-effects/head";
+import LightEffectsSide from "./light-effects/side";
 import LightingModes from "./lighting-modes";
 import Modal from "./modal";
 import Products from "./products";
@@ -82,11 +88,11 @@ const T = {
 const FILM_PAGE = 8;
 const ZONES_PAGE = 1;
 const PRODUCTS_PAGE = 2;
+const AMENITIES_PAGE = 3;
+const EFFECTS_PAGE = 4;
 
-/* Nội dung từng trang theo số trang; trang 0 (Introduce), 1 (Zones) và 2 (Products) hiển thị riêng vì dùng chung lựa chọn với khung ngoài */
+/* Nội dung từng trang theo số trang; các trang 0–4 (Introduce, Zones, Products, Amenities, LightEffects) hiển thị riêng vì dùng chung lựa chọn với khung ngoài */
 const PAGES: Record<number, ComponentType<PageProps>> = {
-  3: Amenities,
-  4: LightEffects,
   5: Gallery,
   6: Guide,
   7: LightingModes,
@@ -140,6 +146,8 @@ export default function ModelControl() {
   const [pin, setPin] = useState<string | null>(null);
   const [zones, setZones] = useState(NO_ZONE);
   const [products, setProducts] = useState(NO_PRODUCT);
+  const [amenities, setAmenities] = useState(NO_AMENITY);
+  const [effect, setEffect] = useState<EffectId | null>(null);
   const [lights, setLights] = useState<"on" | "off">("on");
   const [isFull, setIsFull] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
@@ -175,14 +183,19 @@ export default function ModelControl() {
     setPin(null);
     setZones(NO_ZONE);
     setProducts(NO_PRODUCT);
+    setAmenities(NO_AMENITY);
+    setEffect(null);
   };
 
   const back = () => {
     const prev = stepBack(zones);
     const prevProduct = stepBackProduct(products);
+    const prevAmenity = stepBackAmenity(amenities);
     if (pin) setPin(null);
     else if (prev) setZones(prev);
     else if (prevProduct) setProducts(prevProduct);
+    else if (prevAmenity) setAmenities(prevAmenity);
+    else if (effect) setEffect(null);
     else if (page !== 0) go(0);
     else exit();
   };
@@ -210,19 +223,27 @@ export default function ModelControl() {
           <Zones lang={lang} sel={zones} onSel={setZones} />
         ) : page === PRODUCTS_PAGE ? (
           <Products lang={lang} sel={products} onSel={setProducts} />
+        ) : page === AMENITIES_PAGE ? (
+          <Amenities lang={lang} sel={amenities} onSel={setAmenities} />
+        ) : page === EFFECTS_PAGE ? (
+          <LightEffects lang={lang} effect={effect} onEffect={setEffect} lightsOn={lights === "on"} />
         ) : (
           <Page lang={lang} onClose={() => go(0)} />
         )}
 
         {/* Thanh công cụ (ẩn khi xem phim để không che video) */}
         {page !== FILM_PAGE && (
-          <div className={`mc-bar${page === ZONES_PAGE || page === PRODUCTS_PAGE ? " is-zones" : ""}${zones.view?.id || products.view ? " is-type" : ""}`}>
+          <div className={`mc-bar${[ZONES_PAGE, PRODUCTS_PAGE, AMENITIES_PAGE, EFFECTS_PAGE].includes(page) ? " is-zones" : ""}${page === EFFECTS_PAGE ? " is-dark" : ""}${zones.view?.id || products.view || amenities.view?.item ? " is-type" : ""}`}>
             {page === ZONES_PAGE && (
               <ZonesHead lang={lang} sel={zones} onSel={setZones} onBack={back} />
             )}
             {page === PRODUCTS_PAGE && (
               <ProductsHead lang={lang} sel={products} onSel={setProducts} onBack={back} />
             )}
+            {page === AMENITIES_PAGE && (
+              <AmenitiesHead lang={lang} sel={amenities} onSel={setAmenities} onBack={back} />
+            )}
+            {page === EFFECTS_PAGE && <LightEffectsHead lang={lang} onBack={back} />}
 
             <div className="mc-seg" role="group" aria-label="Language">
               {LANGS.map((l) => (
@@ -299,6 +320,10 @@ export default function ModelControl() {
           <ZonesSide lang={lang} sel={zones} onSel={setZones} />
         ) : page === PRODUCTS_PAGE ? (
           <ProductsSide lang={lang} sel={products} onSel={setProducts} />
+        ) : page === AMENITIES_PAGE ? (
+          <AmenitiesSide lang={lang} sel={amenities} onSel={setAmenities} />
+        ) : page === EFFECTS_PAGE ? (
+          <LightEffectsSide lang={lang} effect={effect} onEffect={setEffect} />
         ) : (
           <>
             <div className="mc-sub">

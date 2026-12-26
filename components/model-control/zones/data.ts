@@ -77,6 +77,13 @@ export const TYPE_INFO: Partial<
 export const MAP_W = 1190;
 export const MAP_H = 806;
 
+/* Dòng nguồn ở góc bản đồ */
+export const MAP_CAPTION: Record<Lang, string> = {
+  vi: "Mặt bằng: FO;RES Starlake Masterplan · QHCT 1/500",
+  en: "Site plan: FO;RES Starlake Masterplan · Detailed plan 1/500",
+  ko: "배치도: FO;RES Starlake Masterplan · 상세계획 1/500",
+};
+
 export const ZONES: Zone[] = [
   {
     id: 1,

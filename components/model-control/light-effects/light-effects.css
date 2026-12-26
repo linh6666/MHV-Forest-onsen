@@ -1,0 +1,193 @@
+/* Trang Hiệu ứng ánh sáng — khung, bản đồ và cột thông tin dùng chung lớp .zones, tông tối hơn */
+.zones.effects {
+  background: #001a17;
+}
+
+.effects .zones-map {
+  background: #0b1d1a; /* trùng màu nền của ảnh mặt bằng tối */
+}
+
+.effects .zones-north {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: #9fb3ae;
+}
+
+.effects .zones-caption {
+  color: #6f8781;
+}
+
+.effects .zones-info p {
+  margin-bottom: calc(var(--u) * 1.2);
+}
+
+.effects .zones-chip:not(.on) {
+  color: #8fa8a2;
+}
+
+.effects .zones-chip:not(.on)::before {
+  background: #a9bbb6;
+}
+
+.le-status {
+  position: absolute;
+  top: calc(var(--u) * 1.25);
+  left: calc(var(--u) * 1.25);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.8);
+  min-height: calc(var(--u) * 2.4);
+  padding: 0 calc(var(--u) * 1);
+  border: 1px solid rgba(230, 180, 160, 0.6);
+  border-radius: 2px;
+  background: #021a18;
+  font-size: calc(var(--u) * 0.85);
+  font-weight: 500;
+}
+
+.le-status i {
+  width: calc(var(--u) * 0.55);
+  height: 1px;
+  background: #fff;
+}
+
+.le-status.on i {
+  height: calc(var(--u) * 0.55);
+  border-radius: 50%;
+  background: #ffcf8f;
+  box-shadow: 0 0 calc(var(--u) * 0.8) #ffcf8f;
+}
+
+/* ---------- Đèn trên bản đồ ---------- */
+.le-lamps path {
+  fill: #ffcf8f;
+  stroke: #ffcf8f;
+  stroke-width: 3;
+  stroke-opacity: 0.3; /* quầng sáng quanh mảng đèn */
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.le-lamps path.lit {
+  opacity: 0.85;
+}
+
+.le-lamps .traffic {
+  fill: #ffe6c2;
+  stroke-width: 0;
+}
+
+.le-lamps .traffic.lit {
+  opacity: 0.3;
+}
+
+.le-lamps .landscape {
+  fill: #8fe0a4;
+  stroke: #8fe0a4;
+}
+
+.le-lamps .landscape.lit {
+  opacity: 0.55;
+}
+
+.le-lamps .axis {
+  fill: none;
+  stroke: #ffd9a0;
+  stroke-width: 9;
+  stroke-opacity: 1;
+}
+
+.le-lamps.breath path {
+  transition-duration: 2.3s;
+}
+
+.le-lamps.random path {
+  transition-duration: 0.5s;
+}
+
+/* ---------- Thẻ hiệu ứng ---------- */
+.le-card {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--u) * 1.1);
+  min-height: calc(var(--u) * 4.95);
+  margin-bottom: calc(var(--u) * 0.6);
+  padding: calc(var(--u) * 0.8) calc(var(--u) * 1);
+  border: 1px solid rgba(230, 180, 160, 0.24);
+  border-radius: 2px;
+  background: #0a2320;
+  text-align: left;
+  transition: background 0.3s var(--ease);
+}
+
+.le-card:hover {
+  background: #11302b;
+}
+
+.le-card.on {
+  border-color: var(--sand);
+  background: rgba(230, 180, 160, 0.16);
+}
+
+.le-card i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--u) * 3);
+  height: calc(var(--u) * 3);
+  border: 1px solid #c08c73;
+  border-radius: 50%;
+  color: var(--sand);
+  font-size: calc(var(--u) * 1.3);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.le-card i span {
+  scale: 1.2 1; /* chữ số bè ngang như thiết kế */
+}
+
+.le-card.on i {
+  background: var(--sand);
+  color: var(--fern);
+}
+
+.le-card .txt {
+  flex: 1;
+  min-width: 0;
+}
+
+.le-card b {
+  display: block;
+  font-size: calc(var(--u) * 1.18);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.le-card em {
+  display: block;
+  color: #85a39b;
+  font-size: calc(var(--u) * 0.88);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.32;
+}
+
+.le-card.on em {
+  color: #dbe3e0;
+}
+
+.le-card svg {
+  flex: none;
+  width: calc(var(--u) * 0.8);
+  height: calc(var(--u) * 0.8);
+  color: var(--sand);
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .mc-bar.is-zones.is-dark {
+    background: #001a17;
+  }
+}

@@ -1,25 +1,22 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { Lang } from "../types";
-import { MAP_H, MAP_W, ZONES, openItem, type ZoneSelection } from "./data";
+import { MAP_CAPTION, MAP_H, MAP_W, ZONES, openItem, type ZoneSelection } from "./data";
 
 export type MapView = "plan" | "view";
 
-const T: Record<Lang, Record<MapView | "caption", string>> = {
+const T: Record<Lang, Record<MapView, string>> = {
   vi: {
     plan: "Mặt bằng",
     view: "Phối cảnh",
-    caption: "Mặt bằng: FO;RES Starlake Masterplan · QHCT 1/500",
   },
   en: {
     plan: "Site plan",
     view: "Perspective",
-    caption: "Site plan: FO;RES Starlake Masterplan · Detailed plan 1/500",
   },
   ko: {
     plan: "배치도",
     view: "투시도",
-    caption: "배치도: FO;RES Starlake Masterplan · 상세계획 1/500",
   },
 };
 
@@ -71,7 +68,7 @@ export default function ZonesMap({ lang, sel, onSel, view, onView }: ZonesMapPro
               );
             })}
           </svg>
-          <span className="zones-caption">{t.caption}</span>
+          <span className="zones-caption">{MAP_CAPTION[lang]}</span>
         </>
       ) : (
         <div className="zones-photo">

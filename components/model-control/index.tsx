@@ -16,6 +16,9 @@ import Modal from "./modal";
 import Products from "./products";
 import type { Lang, PageProps } from "./types";
 import Zones from "./zones";
+import { NO_ZONE } from "./zones/data";
+import ZonesHead from "./zones/head";
+import ZonesSide from "./zones/side";
 import "./model-control.css";
 
 const T = {
@@ -74,10 +77,10 @@ const T = {
 
 /* Trang "Xem phim dự án" — mở bằng nút riêng, nằm ngoài danh sách nav (0–7) */
 const FILM_PAGE = 8;
+const ZONES_PAGE = 1;
 
-/* Nội dung từng trang theo số trang; trang 0 (Introduce) hiển thị riêng vì cần điểm ghim */
+/* Nội dung từng trang theo số trang; trang 0 (Introduce) và 1 (Zones) hiển thị riêng vì dùng chung lựa chọn với khung ngoài */
 const PAGES: Record<number, ComponentType<PageProps>> = {
-  1: Zones,
   2: Products,
   3: Amenities,
   4: LightEffects,
@@ -132,6 +135,7 @@ export default function ModelControl() {
   const [lang, setLang] = useState<Lang>("vi");
   const [page, setPage] = useState(0);
   const [pin, setPin] = useState<string | null>(null);
+  const [zones, setZones] = useState(NO_ZONE);
   const [lights, setLights] = useState<"on" | "off">("on");
   const [isFull, setIsFull] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
@@ -161,9 +165,17 @@ export default function ModelControl() {
     router.push("/");
   };
 
+  /* Chuyển trang và bỏ các lựa chọn đang có */
+  const go = (next: number) => {
+    setPage(next);
+    setPin(null);
+    setZones(NO_ZONE);
+  };
+
   const back = () => {
     if (pin) setPin(null);
-    else if (page !== 0) setPage(0);
+    else if (zones.ids.length) setZones({ ...zones, ids: [] });
+    else if (page !== 0) go(0);
     else exit();
   };
 
@@ -186,13 +198,19 @@ export default function ModelControl() {
 
         {page === 0 ? (
           <Introduce lang={lang} pin={pin} onPin={setPin} />
+        ) : page === ZONES_PAGE ? (
+          <Zones lang={lang} sel={zones} onSel={setZones} />
         ) : (
-          <Page lang={lang} onClose={() => setPage(0)} />
+          <Page lang={lang} onClose={() => go(0)} />
         )}
 
         {/* Thanh công cụ (ẩn khi xem phim để không che video) */}
         {page !== FILM_PAGE && (
-          <div className="mc-bar">
+          <div className={`mc-bar${page === ZONES_PAGE ? " is-zones" : ""}`}>
+            {page === ZONES_PAGE && (
+              <ZonesHead lang={lang} sel={zones} onSel={setZones} onBack={back} />
+            )}
+
             <div className="mc-seg" role="group" aria-label="Language">
               {LANGS.map((l) => (
                 <button
@@ -208,7 +226,13 @@ export default function ModelControl() {
               ))}
             </div>
 
-            <button type="button" className="mc-tool" onClick={toggleFull} aria-pressed={isFull}>
+            <button
+              type="button"
+              className="mc-tool full"
+              onClick={toggleFull}
+              aria-pressed={isFull}
+              aria-label={isFull ? t.unfull : t.full}
+            >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
                 {isFull ? (
                   <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
@@ -250,10 +274,7 @@ export default function ModelControl() {
               type="button"
               className={`mc-navi${page === i ? " cur" : ""}`}
               aria-current={page === i ? "page" : undefined}
-              onClick={() => {
-                setPage(i);
-                setPin(null);
-              }}
+              onClick={() => go(i)}
             >
               <i>{String(i + 1).padStart(2, "0")}</i>
               <b>{label}</b>
@@ -261,25 +282,28 @@ export default function ModelControl() {
           ))}
         </nav>
 
-        <div className="mc-sub">
-          <h5>FO;RES Starlake</h5>
-          <p className="mc-hint">{pin ? PIN_NAMES[lang][pin] : t.hint}</p>
-        </div>
+        {page === ZONES_PAGE ? (
+          <ZonesSide lang={lang} sel={zones} onSel={setZones} />
+        ) : (
+          <>
+            <div className="mc-sub">
+              <h5>FO;RES Starlake</h5>
+              <p className="mc-hint">{pin ? PIN_NAMES[lang][pin] : t.hint}</p>
+            </div>
 
-        <button
-          type="button"
-          className={`mc-film${page === FILM_PAGE ? " cur" : ""}`}
-          aria-current={page === FILM_PAGE ? "page" : undefined}
-          onClick={() => {
-            setPage(FILM_PAGE);
-            setPin(null);
-          }}
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-            <path d="M6 3.5v17L21 12z" />
-          </svg>
-          {t.film}
-        </button>
+            <button
+              type="button"
+              className={`mc-film${page === FILM_PAGE ? " cur" : ""}`}
+              aria-current={page === FILM_PAGE ? "page" : undefined}
+              onClick={() => go(FILM_PAGE)}
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                <path d="M6 3.5v17L21 12z" />
+              </svg>
+              {t.film}
+            </button>
+          </>
+        )}
 
         <div className="mc-ctrl">
           <span className="lab">{t.lamp}</span>

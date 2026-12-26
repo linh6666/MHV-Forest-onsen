@@ -1,0 +1,414 @@
+/* Trang Phân khu — dùng đơn vị --u và màu của .mc */
+.zones {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 28);
+  gap: calc(var(--u) * 2.4);
+  padding: calc(var(--u) * 6.6) calc(var(--u) * 2.6) calc(var(--u) * 2.6);
+  background: #0a312c;
+}
+
+/* ---------- Mặt bằng ---------- */
+.zones-map {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #e6ebe8; /* trùng màu nền của ảnh mặt bằng */
+}
+
+.zones-map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.zones-photo {
+  object-fit: cover;
+}
+
+.zones-area {
+  cursor: pointer;
+  outline: none;
+}
+
+.zones-area polygon {
+  fill: var(--c);
+  fill-opacity: 0;
+  stroke: var(--c);
+  stroke-width: 0;
+  stroke-linejoin: round;
+  transition: fill-opacity 0.3s var(--ease);
+}
+
+.zones-area:hover polygon {
+  fill-opacity: 0.18;
+}
+
+.zones-area.on polygon {
+  fill-opacity: 0.42;
+  stroke-width: 4;
+}
+
+.zones-area circle {
+  fill: var(--c);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.zones-area.on circle,
+.zones-area:focus-visible circle {
+  stroke: var(--fern);
+  stroke-width: 3;
+}
+
+.zones-area text {
+  fill: #fff;
+  text-anchor: middle;
+}
+
+.zones-area .num {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.zones-area .lab {
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.zones-view {
+  position: absolute;
+  top: calc(var(--u) * 1.25);
+  left: calc(var(--u) * 1.25);
+  display: flex;
+  overflow: hidden;
+  border: 1px solid #ccd3cf;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.zones-view button {
+  min-height: calc(var(--u) * 2.9);
+  padding: 0 calc(var(--u) * 1);
+  color: #566b67;
+  font-size: calc(var(--u) * 0.85);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.zones-view button.on {
+  background: var(--fern);
+  color: #fff;
+}
+
+.zones-north {
+  position: absolute;
+  top: calc(var(--u) * 1.25);
+  right: calc(var(--u) * 1.25);
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 2.6);
+  height: calc(var(--u) * 2.6);
+  border: 1px solid #ccd3cf;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  color: #566b67;
+  font-size: calc(var(--u) * 0.72);
+  font-weight: 600;
+}
+
+.zones-caption {
+  position: absolute;
+  right: calc(var(--u) * 1.3);
+  bottom: calc(var(--u) * 1);
+  color: #7d8b87;
+  font-size: calc(var(--u) * 0.66);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+/* ---------- Thông tin bên phải ---------- */
+.zones-info {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.zones-chip {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: calc(var(--u) * 0.6);
+  padding: calc(var(--u) * 0.35) calc(var(--u) * 0.95);
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  color: var(--sand);
+  font-size: calc(var(--u) * 0.72);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.zones-chip::before {
+  content: "";
+  width: calc(var(--u) * 0.5);
+  height: calc(var(--u) * 0.5);
+  border-radius: 50%;
+  background: var(--copper-l);
+}
+
+.zones-info h2 {
+  margin: calc(var(--u) * 0.7) 0 0;
+  font-size: calc(var(--u) * 2.6);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.zones-info p {
+  margin: calc(var(--u) * 0.9) 0 calc(var(--u) * 1.3);
+  color: #dbe3e0;
+  font-size: calc(var(--u) * 0.95);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.zones-card {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--u) * 1.1);
+  margin-bottom: calc(var(--u) * 0.6);
+  padding: calc(var(--u) * 1.05);
+  border: 1px solid rgba(230, 180, 160, 0.3);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  text-align: left;
+  transition:
+    background 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+
+.zones-card:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.zones-card.on {
+  border-color: var(--c);
+  background: rgba(255, 255, 255, 0.17);
+  box-shadow: inset 3px 0 0 var(--c);
+}
+
+.zones-card i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--u) * 3);
+  height: calc(var(--u) * 3);
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font-size: calc(var(--u) * 1.35);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.zones-card span {
+  flex: 1;
+  min-width: 0;
+}
+
+.zones-card small {
+  display: block;
+  color: var(--sand);
+  font-size: calc(var(--u) * 0.72);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.zones-card b {
+  display: block;
+  font-size: calc(var(--u) * 1.35);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.zones-card em {
+  display: block;
+  color: #dbe3e0;
+  font-size: calc(var(--u) * 0.9);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.zones-card svg {
+  flex: none;
+  width: calc(var(--u) * 0.9);
+  height: calc(var(--u) * 0.9);
+}
+
+/* ---------- Đầu trang (trong thanh công cụ) ---------- */
+.zones-head {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+}
+
+.zones-head button {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.6);
+  min-height: calc(var(--u) * 2.9);
+  padding: 0 calc(var(--u) * 1.1) 0 calc(var(--u) * 0.8);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--fern);
+  font-size: calc(var(--u) * 0.88);
+  font-weight: 500;
+}
+
+.zones-head svg {
+  width: calc(var(--u) * 1);
+  height: calc(var(--u) * 1);
+}
+
+.zones-head i {
+  margin: 0 calc(var(--u) * 0.8) 0 calc(var(--u) * 2.1);
+  color: var(--sand);
+  font-size: calc(var(--u) * 0.8);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.zones-head h1 {
+  font-size: calc(var(--u) * 1.7);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.mc-bar.is-zones {
+  background: none;
+}
+
+/* Nút Toàn màn hình chỉ còn biểu tượng để đủ chỗ cho phần đầu trang */
+.mc-bar.is-zones .mc-tool.full span {
+  display: none;
+}
+
+/* ---------- Danh sách zone trong cột menu ---------- */
+.zones-side {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+
+.zones-item {
+  margin-bottom: calc(var(--u) * 0.3);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.zones-item.on {
+  border-color: var(--line-2);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.zones-item button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: calc(var(--u) * 2.6);
+  padding: 0 calc(var(--u) * 1);
+  color: var(--paper);
+  font-size: calc(var(--u) * 0.95);
+  font-weight: 400;
+}
+
+.zones-item i {
+  width: calc(var(--u) * 0.55);
+  height: calc(var(--u) * 0.55);
+  margin-right: calc(var(--u) * 0.95);
+  border: 1px solid var(--mute);
+  border-radius: 50%;
+}
+
+.zones-item.on i {
+  border-color: var(--sand);
+  background: var(--sand);
+}
+
+.zones-item svg {
+  width: calc(var(--u) * 0.85);
+  height: calc(var(--u) * 0.85);
+  margin-left: auto;
+  color: var(--mute);
+  transition: rotate 0.3s var(--ease);
+}
+
+.zones-item.on svg {
+  rotate: 180deg;
+}
+
+.zones-item ul {
+  margin: 0;
+  padding: 0 calc(var(--u) * 1) calc(var(--u) * 0.7) calc(var(--u) * 2.5);
+  color: #b9c8c4;
+  font-size: calc(var(--u) * 0.85);
+  line-height: 1.7;
+  list-style: none;
+}
+
+/* ---------- Điện thoại dọc: thanh công cụ hai hàng, nội dung cuộn dọc ---------- */
+@media (max-width: 767px) and (orientation: portrait) {
+  .zones {
+    display: block;
+    padding: 96px 16px 16px;
+    overflow-y: auto;
+  }
+
+  .zones-map {
+    aspect-ratio: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .mc-sub.zones-side {
+    min-height: auto;
+    overflow: visible; /* cả cột menu cuộn, danh sách không bị ép mất chiều cao */
+  }
+
+  .zones-view button {
+    min-height: 32px;
+  }
+
+  .mc-bar.is-zones {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 8px;
+    height: 88px;
+    padding: 0 16px;
+    background: #0a312c;
+  }
+
+  .zones-head {
+    width: 100%;
+  }
+
+  .mc-bar.is-zones .mc-seg button {
+    min-width: 0;
+    padding: 0 8px;
+  }
+
+  .mc-bar.is-zones .flag {
+    display: none; /* đủ chỗ cho các nút nằm trên một hàng */
+  }
+}

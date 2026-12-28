@@ -64,7 +64,7 @@ export default function Introduce({ lang, pin, onPin }: IntroduceProps) {
         <p>{t.p}</p>
         <div className="mc-stats">
           {STATS.map((v, i) => (
-            <div className="mc-stat" key={i}>
+            <div className="mc-stat" key={i} data-read>
               <b>{v}</b>
               <span>{t.stats[i]}</span>
             </div>

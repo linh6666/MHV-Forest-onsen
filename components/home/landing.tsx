@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { markStart } from "../model-control/start";
 import "./landing.css";
 
 /* ---------- Ngôn ngữ ---------- */
@@ -41,6 +42,8 @@ export default function Landing() {
 
   function handleStart() {
     setLeaving(true);
+    markStart(lang); // trang model-control mở đúng ngôn ngữ này và đọc tên trang
+    window.speechSynthesis?.getVoices(); // nạp sẵn giọng đọc
     // Chạy hiệu ứng thoát (1,1 giây) rồi chuyển sang trang model-control
     setTimeout(() => router.push(NEXT_PAGE), 1100);
   }

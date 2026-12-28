@@ -30,6 +30,7 @@ import Products from "./products";
 import { NO_PRODUCT, stepBack as stepBackProduct } from "./products/data";
 import ProductsHead from "./products/head";
 import ProductsSide from "./products/side";
+import Speaker from "./speaker";
 import type { Lang, PageProps } from "./types";
 import Zones from "./zones";
 import { NO_ZONE, stepBack } from "./zones/data";
@@ -107,10 +108,10 @@ const PAGES: Record<number, ComponentType<PageProps>> = {
   [FILM_PAGE]: Film,
 };
 
-const LANGS: { id: Lang; label: string }[] = [
-  { id: "vi", label: "VI" },
-  { id: "en", label: "EN" },
-  { id: "ko", label: "KR" },
+const LANGS: { id: Lang; label: string; name: string }[] = [
+  { id: "vi", label: "VI", name: "Tiếng Việt" },
+  { id: "en", label: "EN", name: "English" },
+  { id: "ko", label: "KR", name: "한국어" },
 ];
 
 /* ---------- Cờ (vẽ đơn giản) ---------- */
@@ -208,9 +209,9 @@ export default function ModelControl() {
   };
 
   /* Chuyển trang và bỏ các lựa chọn đang có */
-  const go = (next: number) => {
+  const go = useCallback((next: number) => {
     setPage(next);
-    setClicks(clicks + 1);
+    setClicks((n) => n + 1);
     setPin(null);
     setZones(NO_ZONE);
     setProducts(NO_PRODUCT);
@@ -218,7 +219,17 @@ export default function ModelControl() {
     setEffect(null);
     setMode(null);
     setGallery("photos");
-  };
+  }, [setClicks]);
+
+  /* Vào từ nút Bắt đầu ở màn hình chào: mở trang Giới thiệu bằng ngôn ngữ đã chọn */
+  const start = useCallback(
+    (next: Lang) => {
+      setLang(next);
+      go(0);
+      return T[next].nav[0];
+    },
+    [go],
+  );
 
   const back = () => {
     const prev = stepBack(zones);
@@ -290,6 +301,9 @@ export default function ModelControl() {
               {LANGS.map((l) => (
                 <button
                   key={l.id}
+                  lang={l.id}
+                  aria-label={l.name}
+                  title={l.name}
                   type="button"
                   className={lang === l.id ? "on" : undefined}
                   aria-pressed={lang === l.id}
@@ -424,6 +438,8 @@ export default function ModelControl() {
           </button>
         </div>
       </aside>
+
+      <Speaker lang={lang} quiet={isFilm} onStart={start} />
 
       <Modal open={adminOpen} onClose={() => setAdminOpen(false)} lang={lang} />
     </div>

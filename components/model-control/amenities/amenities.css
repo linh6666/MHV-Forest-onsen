@@ -126,7 +126,7 @@
 
 .amen-legend {
   position: absolute;
-  left: calc(var(--u) * 1.25);
+  left: calc(var(--u) * 2.4); /* chừa chỗ cho loa ở góc */
   bottom: calc(var(--u) * 0.9);
   display: flex;
   align-items: center;

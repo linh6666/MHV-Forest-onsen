@@ -1,0 +1,52 @@
+/* Loa đọc ở góc dưới bên trái — dùng đơn vị --u và màu của .mc */
+.mc-speaker {
+  position: absolute;
+  z-index: 8;
+  left: calc(var(--u) * 0.9);
+  bottom: calc(var(--u) * 0.5);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.8);
+  pointer-events: none;
+}
+
+.mc-speaker button {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 3.3);
+  height: calc(var(--u) * 3.3);
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: var(--fern);
+  color: var(--mute);
+  pointer-events: auto;
+  transition: all 0.3s var(--ease);
+}
+
+.mc-speaker button.on {
+  background: var(--metal);
+  color: var(--fern);
+}
+
+.mc-speaker button:focus-visible {
+  outline: 2px solid var(--sand);
+  outline-offset: 2px;
+}
+
+.mc-speaker svg {
+  width: 56%;
+  height: 56%;
+}
+
+/* ---------- Điện thoại / máy tính bảng dọc ---------- */
+@media (max-width: 1600px) and (max-aspect-ratio: 6/5) {
+  .mc-speaker {
+    left: 12px;
+    bottom: 12px;
+  }
+
+  .mc-speaker button {
+    width: 44px;
+    height: 44px;
+  }
+}

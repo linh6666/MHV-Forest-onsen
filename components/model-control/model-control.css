@@ -563,6 +563,7 @@
     overflow-y: auto;
     scrollbar-width: none;
     grid-template-rows: auto auto auto auto auto;
+    padding-bottom: 68px; /* cuộn hết menu thì loa đọc không che hàng ON/OFF */
   }
   .mc-side::-webkit-scrollbar {
     display: none;
@@ -572,7 +573,7 @@
     position: fixed; /* cột menu cuộn được, thông báo luôn nằm ở đáy màn hình */
     left: 50%;
     right: auto;
-    bottom: 20px;
+    bottom: 68px; /* nằm trên loa đọc */
     width: max-content;
     max-width: calc(100vw - 32px);
     translate: -50% 0;

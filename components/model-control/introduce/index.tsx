@@ -24,6 +24,9 @@ const T: Record<Lang, { k: string; p: string; stats: string[] }> = {
 /* Trên điện thoại: nhãn sát mép quay vào trong, nhãn trung tâm thương mại lùi sang trái để không bị ghim bên cạnh che */
 const EDGE: Record<string, string> = { lt1: " edge-l", th: " edge-l", lt2: " edge-r", mall: " edge-m" };
 
+/* Đoạn giới thiệu dự án, dùng lại ở cột menu trang Hướng dẫn */
+export const introText = (lang: Lang) => T[lang].p;
+
 const STATS = ["04", "04", "96", "1.402", "25F"];
 
 type IntroduceProps = {

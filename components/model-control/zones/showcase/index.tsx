@@ -28,7 +28,8 @@ type ShowcaseProps = {
 /* Khung trang giới thiệu: ảnh lớn có tab, bảng thông tin và bản đồ vị trí.
    Dùng chung cho trang loại hình và trang hạng mục tiện ích */
 export default function Showcase({ lang, place, kicker, name, desc, tabs, short, map, children }: ShowcaseProps) {
-  const [tabId, setTabId] = useState(tabs[0].id);
+  /* Mở Mặt bằng trước nếu đã có ảnh mặt bằng, chưa có thì mở tab đầu tiên */
+  const [tabId, setTabId] = useState((tabs.find((x) => x.id === "plan" && x.photos.length > 0) ?? tabs[0]).id);
   const [index, setIndex] = useState(0);
   const [box, setBox] = useState<{ kind: "photo" | "map"; place: string } | null>(null);
   const closeBox = useCallback(() => setBox(null), []);

@@ -28,9 +28,9 @@ type ZoneDetailProps = {
   onSel: (sel: ZoneSelection) => void;
 };
 
-/* Trang chi tiết một zone: vị trí trên phối cảnh, mô tả và các loại hình */
+/* Trang chi tiết một zone: vị trí trên bản đồ (mở Mặt bằng trước), mô tả và các loại hình */
 export default function ZoneDetail({ lang, zone, sel, onSel }: ZoneDetailProps) {
-  const [view, setView] = useState<MapView>("view");
+  const [view, setView] = useState<MapView>("plan");
   /* Zone đang xem ảnh lớn; chuyển sang zone khác thì ảnh tự đóng */
   const [photoOf, setPhotoOf] = useState<number | null>(null);
   const closePhoto = useCallback(() => setPhotoOf(null), []);

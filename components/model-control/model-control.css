@@ -301,29 +301,6 @@
   text-transform: uppercase;
 }
 
-/* Trang khác (chưa làm) */
-.mc-todo {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  gap: calc(var(--u) * 1);
-  text-align: center;
-  background: #0a312c;
-}
-
-.mc-todo h2 {
-  margin: 0;
-  font-size: calc(var(--u) * 2.4);
-  font-weight: 400;
-}
-
-.mc-todo p {
-  margin: 0;
-  color: var(--mute);
-  font-size: calc(var(--u) * 1);
-}
-
 /* ---------- Logo chạy màu (dùng chung cho cột menu và khối giới thiệu) ---------- */
 .mc-fx {
   position: relative;
@@ -556,14 +533,10 @@
   height: calc(var(--u) * 1.25);
 }
 
-.mc-cb.on-sel {
+/* Nút đang chọn (ON hoặc OFF) sáng màu đồng như nhau */
+.mc-cb.sel {
   color: var(--fern);
   background: var(--metal);
-}
-
-.mc-cb.off-sel {
-  color: var(--paper);
-  background: rgba(247, 248, 246, 0.08);
 }
 
 /* ---------- Điện thoại / màn hình nhỏ ---------- */

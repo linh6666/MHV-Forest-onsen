@@ -13,6 +13,7 @@ import Gallery from "./gallery";
 import type { GalleryView } from "./gallery/data";
 import GallerySide from "./gallery/side";
 import Guide from "./guide";
+import GuideSide from "./guide/side";
 import Introduce from "./introduce";
 import { IMG_H, IMG_W, PIN_NAMES } from "./introduce/pins";
 import LightEffects from "./light-effects";
@@ -95,11 +96,12 @@ const PRODUCTS_PAGE = 2;
 const AMENITIES_PAGE = 3;
 const EFFECTS_PAGE = 4;
 const GALLERY_PAGE = 5;
+const GUIDE_PAGE = 6;
 const MODES_PAGE = 7;
 
 /* Nội dung từng trang theo số trang; các trang 0–5 và 7 (Introduce, Zones, Products, Amenities, LightEffects, Gallery, LightingModes) hiển thị riêng vì dùng chung lựa chọn với khung ngoài */
 const PAGES: Record<number, ComponentType<PageProps>> = {
-  6: Guide,
+  [GUIDE_PAGE]: Guide,
   [FILM_PAGE]: Film,
 };
 
@@ -161,7 +163,7 @@ export default function ModelControl() {
   const Page = PAGES[page];
   const isFilm = page === FILM_PAGE || gallery === "video";
   /* Các trang có phần đầu trang riêng trong thanh công cụ */
-  const hasHead = (page >= ZONES_PAGE && page <= GALLERY_PAGE) || page === MODES_PAGE;
+  const hasHead = page >= ZONES_PAGE && page <= MODES_PAGE;
   const isDark = page === EFFECTS_PAGE || page === MODES_PAGE;
 
   /* Khoá cuộn trang khi ở giao diện toàn màn hình */
@@ -261,7 +263,7 @@ export default function ModelControl() {
             {page === AMENITIES_PAGE && (
               <AmenitiesHead lang={lang} sel={amenities} onSel={setAmenities} onBack={back} />
             )}
-            {(isDark || page === GALLERY_PAGE) && (
+            {page >= EFFECTS_PAGE && page <= MODES_PAGE && (
               <PageHead num={page + 1} title={t.nav[page]} back={t.back} onBack={back} />
             )}
 
@@ -348,6 +350,8 @@ export default function ModelControl() {
           <GallerySide lang={lang} view={gallery} onView={setGallery} />
         ) : page === MODES_PAGE ? (
           <LightingModesSide lang={lang} mode={mode} onMode={setMode} />
+        ) : page === GUIDE_PAGE ? (
+          <GuideSide lang={lang} />
         ) : (
           <>
             <div className="mc-sub">
@@ -373,7 +377,7 @@ export default function ModelControl() {
           <span className="lab">{t.lamp}</span>
           <button
             type="button"
-            className={`mc-cb${lights === "on" ? " on-sel" : ""}`}
+            className={`mc-cb${lights === "on" ? " sel" : ""}`}
             aria-pressed={lights === "on"}
             onClick={() => setLights("on")}
           >
@@ -381,7 +385,7 @@ export default function ModelControl() {
           </button>
           <button
             type="button"
-            className={`mc-cb${lights === "off" ? " off-sel" : ""}`}
+            className={`mc-cb${lights === "off" ? " sel" : ""}`}
             aria-pressed={lights === "off"}
             onClick={() => setLights("off")}
           >

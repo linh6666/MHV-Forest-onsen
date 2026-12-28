@@ -1,0 +1,45 @@
+/* Thông báo dùng chung. Cỡ chữ theo --u của trang, trang không có --u thì dùng 12px */
+.notification {
+  --n: var(--u, 12px);
+  pointer-events: none; /* không chặn các nút nằm phía sau */
+}
+
+.notification p {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--n) * 0.7);
+  min-height: calc(var(--n) * 4);
+  margin: 0;
+  padding: calc(var(--n) * 0.7) calc(var(--n) * 2) calc(var(--n) * 0.7) calc(var(--n) * 1.4);
+  border: 1px solid rgba(230, 180, 160, 0.55);
+  border-radius: calc(var(--n) * 2);
+  background: #002824;
+  color: #f7f8f6;
+  font-size: calc(var(--n) * 0.88);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  animation: notification-in 0.35s ease-out;
+}
+
+.notification i {
+  flex: none;
+  width: calc(var(--n) * 0.55);
+  height: calc(var(--n) * 0.55);
+  border-radius: 50%;
+  background: #e6b4a0;
+  box-shadow: 0 0 calc(var(--n) * 0.7) rgba(230, 180, 160, 0.7);
+}
+
+@keyframes notification-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification p {
+    animation: none;
+  }
+}

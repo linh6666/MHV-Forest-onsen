@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type ComponentType } from "react";
+import { useCallback, useEffect, useState, type ComponentType } from "react";
+import NotificationExtension from "@/common/extension/NotificationExtension";
 import Amenities from "./amenities";
 import { NO_AMENITY, stepBack as stepBackAmenity } from "./amenities/data";
 import AmenitiesHead from "./amenities/head";
 import AmenitiesSide from "./amenities/side";
+import { lightKey, lightMessage, offMessage, stillOffMessage, type LightState } from "./command";
 import Film from "./film";
 import Fx from "./fx";
 import Gallery from "./gallery";
@@ -166,6 +168,22 @@ export default function ModelControl() {
   const hasHead = page >= ZONES_PAGE && page <= MODES_PAGE;
   const isDark = page === EFFECTS_PAGE || page === MODES_PAGE;
 
+  /* Thông báo lệnh gửi tới sa bàn: hiện khi bấm chuyển trang, bấm ON/OFF (clicks) hoặc khi mục được chọn thay đổi (key) */
+  const light: LightState = { page, pin, zones, products, amenities, effect, mode, film: isFilm };
+  const key = lightKey(light);
+  const [clicks, setClicks] = useState(0);
+  const [notice, setNotice] = useState({ id: 0, key, clicks, lights, open: false, switched: false });
+  if (notice.key !== key || notice.clicks !== clicks)
+    setNotice({ id: notice.id + 1, key, clicks, lights, open: true, switched: notice.lights !== lights });
+  const closeNotice = useCallback(() => setNotice((n) => ({ ...n, open: false })), []);
+  const message =
+    lights === "on" ? lightMessage(lang, light) : notice.switched ? offMessage(lang) : stillOffMessage(lang);
+
+  const switchLights = (next: "on" | "off") => {
+    setLights(next);
+    setClicks(clicks + 1);
+  };
+
   /* Khoá cuộn trang khi ở giao diện toàn màn hình */
   useEffect(() => {
     const html = document.documentElement;
@@ -192,6 +210,7 @@ export default function ModelControl() {
   /* Chuyển trang và bỏ các lựa chọn đang có */
   const go = (next: number) => {
     setPage(next);
+    setClicks(clicks + 1);
     setPin(null);
     setZones(NO_ZONE);
     setProducts(NO_PRODUCT);
@@ -373,13 +392,20 @@ export default function ModelControl() {
           </>
         )}
 
+        <NotificationExtension
+          id={notice.id}
+          message={notice.open ? message : null}
+          className={`mc-notice${page === 0 || page === FILM_PAGE ? " above-film" : ""}`}
+          onClose={closeNotice}
+        />
+
         <div className="mc-ctrl">
           <span className="lab">{t.lamp}</span>
           <button
             type="button"
             className={`mc-cb${lights === "on" ? " sel" : ""}`}
             aria-pressed={lights === "on"}
-            onClick={() => setLights("on")}
+            onClick={() => switchLights("on")}
           >
             ON
           </button>
@@ -387,7 +413,7 @@ export default function ModelControl() {
             type="button"
             className={`mc-cb${lights === "off" ? " sel" : ""}`}
             aria-pressed={lights === "off"}
-            onClick={() => setLights("off")}
+            onClick={() => switchLights("off")}
           >
             OFF
           </button>

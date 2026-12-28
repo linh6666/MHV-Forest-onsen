@@ -539,6 +539,19 @@
   background: var(--metal);
 }
 
+/* Thông báo lệnh gửi tới sa bàn: nằm trên hàng nút ON/OFF, có nút phim thì nằm trên nút phim */
+.mc-notice {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--u) * 1.15);
+  right: calc(var(--u) * 1.15);
+  bottom: calc(var(--u) * 6);
+}
+
+.mc-notice.above-film {
+  bottom: calc(var(--u) * 12.6);
+}
+
 /* ---------- Điện thoại / màn hình nhỏ ---------- */
 @media (max-width: 1600px) and (max-aspect-ratio: 6/5) {
   .mc {
@@ -553,6 +566,19 @@
   }
   .mc-side::-webkit-scrollbar {
     display: none;
+  }
+  .mc-notice,
+  .mc-notice.above-film {
+    position: fixed; /* cột menu cuộn được, thông báo luôn nằm ở đáy màn hình */
+    left: 50%;
+    right: auto;
+    bottom: 20px;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    translate: -50% 0;
+  }
+  .mc-notice p {
+    font-size: 13px;
   }
   .mc-sub {
     min-height: auto;

@@ -24,6 +24,8 @@ function visibleText(el: Element): string {
 
 /* Nội dung cần đọc của chỗ vừa bấm; rỗng nếu bấm vào chỗ trống. Không bao giờ đọc chữ người dùng gõ vào ô nhập */
 export function readableText(target: Element): string {
+  if (target.closest("[data-quiet]")) return ""; /* chỗ không cần đọc, ví dụ hàng ảnh nhỏ */
+
   const field = target.closest("input,textarea");
   if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)
     return field.labels?.[0]?.textContent ?? "";

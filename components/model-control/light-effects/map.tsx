@@ -45,9 +45,11 @@ function RunningLamps({ effect, onLoop }: { effect: EffectId; onLoop?: () => voi
 export default function EffectMap({ effect, allOn, onLoop }: EffectMapProps) {
   return (
     <svg viewBox={MAP_VIEW} preserveAspectRatio="xMidYMid meet" aria-hidden>
-      <image href="/img/light-effects/masterplan.png" width={MAP_W} height={MAP_H} />
-      {allOn && <Lamps isLit={(l) => !l.axis} />}
-      {effect && <RunningLamps key={effect} effect={effect} onLoop={onLoop} />}
+      <g className="map-spin">
+        <image href="/img/light-effects/masterplan.png" width={MAP_W} height={MAP_H} />
+        {allOn && <Lamps isLit={(l) => !l.axis} />}
+        {effect && <RunningLamps key={effect} effect={effect} onLoop={onLoop} />}
+      </g>
     </svg>
   );
 }

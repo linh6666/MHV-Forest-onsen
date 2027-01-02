@@ -11,7 +11,7 @@ const T: Record<Lang, Record<"map" | "zoom" | "empty", string>> = {
   ko: { map: "모형 위치", zoom: "확대", empty: "이미지 준비 중입니다." },
 };
 
-export type ShowcaseTab = { id: string; label: string; photos: string[]; fit?: "cover" | "contain" };
+export type ShowcaseTab = { id: string; label: string; photos: string[]; fit?: "cover" | "contain"; data?: ReactNode /* nội dung cột giữa của bảng thông tin khi mở tab này */ };
 
 type ShowcaseProps = {
   lang: Lang;
@@ -38,6 +38,8 @@ export default function Showcase({ lang, place, kicker, name, desc, tabs, short,
   const tab = tabs.find((x) => x.id === tabId) ?? tabs[0];
   const { photos } = tab;
   const photo = photos[index];
+  /* Tab dùng chung ảnh với tab khác thì gọi ảnh theo tên tab gốc */
+  const photoLabel = tabs.find((x) => x.photos === photos)?.label ?? tab.label;
   const zoomPhoto = () => setBox({ kind: "photo", place });
 
   const mapSvg = (
@@ -52,7 +54,7 @@ export default function Showcase({ lang, place, kicker, name, desc, tabs, short,
         <div className="type-hero">
           {photo ? (
             <button type="button" className="type-photo" onClick={zoomPhoto} title={t.zoom}>
-              <Image src={photo} alt={`${name} — ${tab.label}`} fill sizes="85vw" className={tab.fit ?? "cover"} />
+              <Image src={photo} alt={`${name} — ${photoLabel}`} fill sizes="85vw" className={tab.fit ?? "cover"} />
             </button>
           ) : (
             <p className="type-empty">{t.empty}</p>
@@ -67,11 +69,11 @@ export default function Showcase({ lang, place, kicker, name, desc, tabs, short,
                 aria-pressed={x === tab}
                 onClick={() => {
                   setTabId(x.id);
-                  setIndex(0);
+                  if (x.photos !== photos) setIndex(0); /* tab dùng chung ảnh thì giữ nguyên ảnh đang xem */
                 }}
               >
                 {x.label}
-                {x.photos.length > 1 && <sup>{x.photos.length}</sup>}
+                {!x.data && x.photos.length > 1 && <sup aria-hidden>{x.photos.length}</sup>}
               </button>
             ))}
           </div>
@@ -85,7 +87,8 @@ export default function Showcase({ lang, place, kicker, name, desc, tabs, short,
                     type="button"
                     className={index === i ? "on" : undefined}
                     aria-pressed={index === i}
-                    aria-label={`${tab.label} ${i + 1}`}
+                    data-quiet
+                    aria-label={`${photoLabel} ${i + 1}`}
                     onClick={() => setIndex(i)}
                   >
                     <Image src={src} alt="" fill sizes="100px" />
@@ -107,7 +110,7 @@ export default function Showcase({ lang, place, kicker, name, desc, tabs, short,
             {desc && <p>{desc}</p>}
           </div>
 
-          <div className="type-data">{children}</div>
+          <div className="type-data">{tab.data ?? children}</div>
 
           <button type="button" className="type-map" onClick={() => setBox({ kind: "map", place })} title={t.zoom}>
             {mapSvg}

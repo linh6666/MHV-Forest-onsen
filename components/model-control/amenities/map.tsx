@@ -1,3 +1,5 @@
+import MapTools, { Upright, turnStyle, useMapTools } from "../map-tools";
+import { focusView } from "../map-tools/focus";
 import type { Lang } from "../types";
 import { MAP_CAPTION, MAP_H, MAP_VIEW, MAP_W } from "../zones/data";
 import { BLOCKS } from "./blocks";
@@ -31,69 +33,74 @@ const labelWidth = (text: string) => [...text].reduce((w, c) => w + (/[가-힣]/
 /* Mặt bằng tiện ích. Trang tổng quan: đủ màu các nhóm; trang nhóm: nền nhạt, chỉ nhóm đang xem sáng màu */
 export default function AmenitiesMap({ lang, sel, onSel }: AmenitiesMapProps) {
   const t = T[lang];
+  const tools = useMapTools();
   const soft = Boolean(sel.view);
   const current = GROUPS.find((g) => g.id === sel.view?.group);
   const lit = BLOCKS.filter((b) => isLit(sel, b));
 
   return (
-    <div className="zones-map">
-      <svg viewBox={MAP_VIEW} preserveAspectRatio="xMidYMid meet" role="group" aria-label={t.map}>
-        {soft ? (
-          <LitPlan lit={lit} />
-        ) : (
-          <image href="/img/amenities/masterplan.png" width={MAP_W} height={MAP_H} />
-        )}
+    <div className={`zones-map${tools.expanded ? " expanded" : ""}`} style={turnStyle(tools.turn)}>
+      <svg viewBox={tools.focus ? focusView(lit.map((b) => b.d), tools.turn) : MAP_VIEW} preserveAspectRatio="xMidYMid meet" role="group" aria-label={t.map}>
+        <g className="map-spin">
+          {soft ? (
+            <LitPlan lit={lit} />
+          ) : (
+            /* Bản không có nhãn in sẵn: nhãn vẽ ở dưới để ẩn hiện và đứng thẳng khi xoay */
+            <image href="/img/amenities/masterplan-plain.png" width={MAP_W} height={MAP_H} />
+          )}
 
-        {/* Lớp phủ làm mờ mặt bằng, chừa lại các mảng đang sáng */}
-        {!soft && lit.length > 0 && (
-          <path
-            className="amen-veil"
-            fillRule="evenodd"
-            d={`M0,0H${MAP_W}V${MAP_H}H0Z${lit.map((b) => b.d).join("")}`}
-          />
-        )}
-
-        {BLOCKS.map((b) => {
-          const group = GROUPS.find((g) => g.id === b.group);
-          const on = lit.includes(b);
-          const open = () => onSel(openView(sel, b.group, b.item));
-          return (
+          {/* Lớp phủ làm mờ mặt bằng, chừa lại các mảng đang sáng */}
+          {!soft && lit.length > 0 && (
             <path
-              key={b.group + (b.item ?? "")}
-              d={b.d}
+              className="amen-veil"
               fillRule="evenodd"
-              className={`amen-block${on && !soft ? " on" : ""}`}
-              role="button"
-              tabIndex={0}
-              aria-pressed={on}
-              aria-label={b.item ? itemName(lang, b.item) : group?.name[lang]}
-              onClick={open}
-              onKeyDown={(e) => {
-                if (e.key !== "Enter" && e.key !== " ") return;
-                e.preventDefault();
-                open();
-              }}
+              d={`M0,0H${MAP_W}V${MAP_H}H0Z${lit.map((b) => b.d).join("")}`}
             />
-          );
-        })}
+          )}
 
-        {LABELS.map((l) => {
-          if (soft && !lit.some((b) => b.group === l.group && b.item === l.item)) return null;
-          const text = soft && l.item ? itemName(lang, l.item) : l.name[lang];
-          const w = soft ? labelWidth(text) : Math.max(l.w, labelWidth(text));
-          return (
-            <g key={l.name.en} className="amen-label">
-              <rect x={l.x - w / 2} y={l.y - 7} width={w} height="14" rx="1" />
-              <text x={l.x} y={l.y + 3.2}>
-                {text}
-              </text>
-            </g>
-          );
-        })}
+          {BLOCKS.map((b) => {
+            const group = GROUPS.find((g) => g.id === b.group);
+            const on = lit.includes(b);
+            const open = () => onSel(openView(sel, b.group, b.item));
+            return (
+              <path
+                key={b.group + (b.item ?? "")}
+                d={b.d}
+                fillRule="evenodd"
+                className={`amen-block${on && !soft ? " on" : ""}`}
+                role="button"
+                tabIndex={0}
+                aria-pressed={on}
+                aria-label={b.item ? itemName(lang, b.item) : group?.name[lang]}
+                onClick={open}
+                onKeyDown={(e) => {
+                  if (e.key !== "Enter" && e.key !== " ") return;
+                  e.preventDefault();
+                  open();
+                }}
+              />
+            );
+          })}
+
+          {LABELS.map((l) => {
+            if (!tools.labels) return null;
+            if (soft && !lit.some((b) => b.group === l.group && b.item === l.item)) return null;
+            const text = soft && l.item ? itemName(lang, l.item) : l.name[lang];
+            const w = soft ? labelWidth(text) : Math.max(l.w, labelWidth(text));
+            return (
+              <g key={l.name.en} className="amen-label">
+                <Upright x={l.x} y={l.y}>
+                  <rect x={l.x - w / 2} y={l.y - 7} width={w} height="14" rx="1" />
+                  <text x={l.x} y={l.y + 3.2}>
+                    {text}
+                  </text>
+                </Upright>
+              </g>
+            );
+          })}
+        </g>
       </svg>
-      <span className="zones-north" aria-hidden>
-        N
-      </span>
+      <MapTools lang={lang} tools={tools} />
       {current && (
         <>
           <span className="amen-legend">

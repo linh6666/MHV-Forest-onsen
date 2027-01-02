@@ -1,0 +1,222 @@
+/* Cụm nút và la bàn ở góc trên bên phải bản đồ — dùng đơn vị --u và màu của .mc */
+.map-tools {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--u) * 1.25);
+  right: calc(var(--u) * 1.25);
+  display: grid;
+  justify-items: end;
+  gap: calc(var(--u) * 1.1);
+  pointer-events: none;
+}
+
+.map-tools > div {
+  display: flex;
+  gap: calc(var(--u) * 0.8);
+  pointer-events: auto;
+}
+
+.map-tools button {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 3.1);
+  height: calc(var(--u) * 3.1);
+  border: 1px solid #ccd3cf;
+  border-radius: 2px;
+  background: #fff;
+  color: var(--fern);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.map-tools button.on {
+  border-color: var(--fern);
+  background: var(--fern);
+  color: #fff;
+}
+
+.map-tools button:focus-visible {
+  outline: 2px solid var(--copper-l);
+  outline-offset: 2px;
+}
+
+.map-tools button svg {
+  width: 52%;
+  height: 52%;
+}
+
+/* ---------- Cỡ sa bàn trên màn hình ngang: nhỏ hơn khung một chút cho thoáng; mở rộng thì vừa khít ---------- */
+@media not ((max-width: 1600px) and (max-aspect-ratio: 6/5)) {
+  .zones-map > svg:not(.map-compass) {
+    overflow: visible; /* phần đường bên ngoài vẫn hiện tới mép khung */
+    scale: 0.84;
+    transition: scale 0.3s ease;
+  }
+
+  .zones-map.expanded > svg:not(.map-compass) {
+    scale: 1;
+  }
+}
+
+/* ---------- Xoay bản đồ quanh giữa dự án (cùng tâm với CX, CY trong focus.ts) ---------- */
+.map-spin {
+  transform: rotate(var(--turn, 0deg));
+  transform-origin: 595px 403px;
+}
+
+.map-upright {
+  transform: rotate(calc(var(--turn, 0deg) * -1));
+}
+
+/* ---------- La bàn: di chuột vào thì phóng to, hiện đủ 4 hướng ---------- */
+.map-compass {
+  --size: calc(var(--u) * 4.3);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  outline: none;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none; /* kéo la bàn trên điện thoại không làm trang cuộn */
+  user-select: none;
+  transition:
+    width 0.3s ease,
+    height 0.3s ease;
+}
+
+.map-compass:is(:hover, :active, :focus-visible) {
+  --size: calc(var(--u) * 9.8);
+}
+
+.zones-map > .map-compass {
+  position: absolute;
+  z-index: 2;
+  inset: calc(var(--u) * 1.25) calc(var(--u) * 1.25) auto auto;
+  width: var(--size);
+  height: var(--size);
+}
+
+.map-compass circle {
+  fill: rgba(255, 255, 255, 0.85);
+  stroke: #a9b3af;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-compass .cross {
+  fill: #a9b3af;
+}
+
+.map-compass .n {
+  fill: #a8483e;
+}
+
+.map-compass .s {
+  fill: var(--fern);
+}
+
+.map-compass text {
+  fill: #33504b;
+  font-size: 10px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: central;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    font-size 0.3s;
+}
+
+.map-compass .north {
+  fill: #a4504a;
+  font-size: 17px;
+  opacity: 1;
+}
+
+.map-compass:is(:hover, :active, :focus-visible) text {
+  font-size: 10px;
+  opacity: 1;
+}
+
+.map-compass:active {
+  cursor: grabbing;
+}
+
+/* Bản đồ tối (Hiệu ứng ánh sáng, Chế độ chiếu sáng) */
+.effects .map-compass circle {
+  fill: rgba(6, 30, 27, 0.85);
+  stroke: rgba(255, 255, 255, 0.28);
+}
+
+.effects .map-compass .cross {
+  fill: #55706a;
+}
+
+.effects .map-compass .s {
+  fill: #9fb3ae;
+}
+
+.effects .map-compass text {
+  fill: #c5d2ce;
+}
+
+.effects .map-compass .north {
+  fill: #e08a7c;
+}
+
+/* ---------- Bản đồ mở rộng: phủ cả cột thông tin bên phải ---------- */
+@media not ((max-width: 1600px) and (max-aspect-ratio: 6/5)) {
+  .zones > .zones-map.expanded {
+    position: absolute;
+    z-index: 3;
+    inset: calc(var(--u) * 6.6) calc(var(--u) * 2.6) calc(var(--u) * 2.6);
+  }
+}
+
+/* ---------- Số zone trên bản đồ Loại hình ---------- */
+.map-zone {
+  pointer-events: none;
+}
+
+.map-zone circle {
+  fill: var(--fern);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.map-zone text {
+  fill: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+/* ---------- Điện thoại / máy tính bảng dọc ---------- */
+@media (max-width: 1600px) and (max-aspect-ratio: 6/5) {
+  .map-tools {
+    gap: 8px;
+  }
+
+  .map-tools > div {
+    gap: 6px;
+  }
+
+  .map-tools button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .map-compass {
+    --size: 44px;
+  }
+
+  .map-compass:is(:hover, :active, :focus-visible) {
+    --size: 120px;
+  }
+
+  /* Bản đồ đã rộng hết màn hình nên không cần nút Mở rộng */
+  .map-tools button:last-child {
+    display: none;
+  }
+}

@@ -7,12 +7,6 @@
   background: #0b1d1a; /* trùng màu nền của ảnh mặt bằng tối */
 }
 
-.effects .zones-north {
-  border-color: rgba(255, 255, 255, 0.25);
-  background: transparent;
-  color: #9fb3ae;
-}
-
 .effects .zones-caption {
   color: #6f8781;
 }

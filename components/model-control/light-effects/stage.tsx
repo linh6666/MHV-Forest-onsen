@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { Compass, turnStyle } from "../map-tools";
 import type { Lang } from "../types";
 import EffectMap, { type EffectMapProps } from "./map";
 import "./light-effects.css";
@@ -26,17 +27,17 @@ type StageProps = EffectMapProps & {
 
 /* Khung chung của trang Hiệu ứng ánh sáng và Chế độ chiếu sáng: bản đồ tối bên trái, lựa chọn bên phải */
 export default function Stage({ lang, title, desc, status, active, children, ...map }: StageProps) {
+  const [turn, setTurn] = useState(0);
+
   return (
     <section className="zones effects">
-      <div className="zones-map">
+      <div className="zones-map" style={turnStyle(turn)}>
         <EffectMap {...map} />
         <span className={`le-status${active ? " on" : ""}`} role="status">
           <i />
           {status}
         </span>
-        <span className="zones-north" aria-hidden>
-          N
-        </span>
+        <Compass lang={lang} turn={turn} onTurn={setTurn} />
         <span className="zones-caption">{NOTE[lang]}</span>
       </div>
 

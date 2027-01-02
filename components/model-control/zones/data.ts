@@ -3,7 +3,18 @@ import type { Lang } from "../types";
 export type TypeId = "shophouse" | "townhouse" | "semi" | "detached" | "highrise" | "social";
 
 /* Số liệu một loại hình trong zone; mục nào chưa có thì bỏ trống, giao diện tự ẩn */
+/* Thông số kỹ thuật của một dạng căn; khoảng số viết "nhỏ nhất – lớn nhất", đơn vị m² hoặc m */
+export type UnitSpec = {
+  kind: "corner" | "standard" /* căn góc, căn tiêu chuẩn */;
+  area?: string /* diện tích đất */;
+  lot?: string /* kích thước lô */;
+  built?: string /* diện tích xây dựng */;
+  gross?: string /* tổng diện tích sàn */;
+  floors?: number;
+};
+
 export type ZoneType = {
+  specs?: UnitSpec[]; /* có thì tab Thông số căn chia cột theo dạng căn */
   id: TypeId;
   units?: number; /* số căn */
   area?: string; /* diện tích, m² */
@@ -41,7 +52,8 @@ export const TYPE_PHOTOS: Partial<Record<TypeId, string>> = {
 
 /* Hình trên trang loại hình, mỗi tab một danh sách ảnh; chưa có thì bỏ trống.
    Tab Phối cảnh tự thêm ảnh cận cảnh (aerial) của zone đang xem vào cuối */
-export type Gallery = { view?: string[]; plan?: string[]; front?: string[] };
+/* view: phối cảnh, plan: mặt bằng, front: mặt đứng, real: ảnh chụp thực tế */
+export type Gallery = { view?: string[]; plan?: string[]; front?: string[]; real?: string[] };
 
 /* Thông tin chung của loại hình, giống nhau ở mọi zone */
 export const TYPE_INFO: Partial<
@@ -60,6 +72,11 @@ export const TYPE_INFO: Partial<
     gallery: { view: ["/img/zones/zone-1-large.jpg", "/img/zones/townhouse-aerial.jpg"] },
   },
   semi: {
+    desc: {
+      vi: "Biệt thự song lập – nơi kiến trúc đương đại gặp gỡ nhịp sống đô thị thượng lưu. Từng đường nét mặt tiền được chế tác tỉ mỉ như một tác phẩm nghệ thuật, từng không gian bên trong ngập tràn ánh sáng tự nhiên và tiện nghi tinh tuyển. Một chốn riêng tư để gia đình thăng hoa, một vị thế để chủ nhân khẳng định đẳng cấp giữa lòng FO;RES Starlake.",
+      en: "Semi-detached villas – where contemporary architecture meets upscale city living. Every line of the façade is crafted like a work of art, and every room is filled with natural light and fine amenities. A private retreat for the family, and a statement of standing at the heart of FO;RES Starlake.",
+      ko: "듀플렉스 빌라 – 현대 건축과 품격 있는 도시 생활이 만나는 곳입니다. 외관의 선 하나하나를 예술 작품처럼 섬세하게 다듬었고, 실내는 자연광과 엄선된 편의시설로 가득합니다. 가족을 위한 사적인 안식처이자 FO;RES Starlake 중심에서 품격을 보여주는 공간입니다.",
+    },
     gallery: { view: ["/img/zones/semi-aerial.jpg", "/img/zones/semi-aerial-2.jpg"] },
   },
   detached: {
@@ -74,6 +91,7 @@ export const TYPE_INFO: Partial<
 };
 
 /* Kích thước gốc của ảnh /img/zones-masterplan.png */
+/* Các ảnh mặt bằng đã làm mờ dần ở mép để đường không bị cụt; thay ảnh mới thì nên làm tương tự */
 export const MAP_W = 1190;
 export const MAP_H = 806;
 
@@ -97,7 +115,15 @@ export const ZONES: Zone[] = [
     types: [
       { id: "shophouse", units: 104, area: "102 – 162" },
       { id: "townhouse", units: 171, area: "102 – 227" },
-      { id: "semi", units: 58, area: "204 – 288" },
+      {
+        id: "semi",
+        units: 58,
+        area: "204 – 288",
+        specs: [
+          { kind: "corner", area: "237.23 – 256.72", lot: "15.97 m × 17 m", built: "121.63 – 121.67", gross: "339.81 – 340.3", floors: 3 },
+          { kind: "standard", area: "204 – 288.46", lot: "12 m × 17 m", built: "121.63 – 121.67", gross: "339.81 – 340.3", floors: 3 },
+        ],
+      },
       { id: "highrise", towers: 2, floors: 25 },
     ],
     desc: {

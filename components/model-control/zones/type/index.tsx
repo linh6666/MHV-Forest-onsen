@@ -1,14 +1,17 @@
 import type { Lang } from "../../types";
 import { MAP_H, MAP_W, TYPE_INFO, TYPE_NAMES, ZONES, countLabel, type Gallery, type PickedType } from "../data";
 import Showcase from "../showcase";
+import Specs from "../specs";
 
-const TABS: (keyof Gallery)[] = ["view", "plan", "front"];
+const TABS: (keyof Gallery)[] = ["view", "plan", "front", "real"];
 
-const T: Record<Lang, Record<keyof Gallery | "units" | "towers" | "floors" | "area", string>> = {
+const T: Record<Lang, Record<keyof Gallery | "specs" | "units" | "towers" | "floors" | "area", string>> = {
   vi: {
     view: "Phối cảnh",
     plan: "Mặt bằng",
     front: "Mặt đứng",
+    real: "Ảnh thực tế",
+    specs: "Thông số căn",
     units: "Số căn",
     towers: "Số toà",
     floors: "Số tầng",
@@ -18,6 +21,8 @@ const T: Record<Lang, Record<keyof Gallery | "units" | "towers" | "floors" | "ar
     view: "Perspective",
     plan: "Floor plan",
     front: "Elevation",
+    real: "Actual photos",
+    specs: "Unit specifications",
     units: "Units",
     towers: "Towers",
     floors: "Floors",
@@ -27,6 +32,8 @@ const T: Record<Lang, Record<keyof Gallery | "units" | "towers" | "floors" | "ar
     view: "투시도",
     plan: "평면도",
     front: "입면도",
+    real: "실제 사진",
+    specs: "세대 정보",
     units: "세대 수",
     towers: "동 수",
     floors: "층수",
@@ -65,12 +72,15 @@ export default function TypePage({ lang, picked, onZone }: TypePageProps) {
       kicker={`Zone ${zone.id} · ${zone.name}`}
       name={TYPE_NAMES[lang][picked.id]}
       desc={info?.desc?.[lang]}
-      tabs={TABS.map((id) => ({
-        id,
-        label: t[id],
-        photos: gallery[id] ?? [],
-        fit: id === "view" ? "cover" : "contain",
-      }))}
+      tabs={[
+        ...TABS.map((id) => ({
+          id,
+          label: t[id],
+          photos: gallery[id] ?? [],
+          fit: id === "view" || id === "real" ? ("cover" as const) : ("contain" as const),
+        })),
+        { id: "specs", label: t.specs, photos: gallery.view ?? [], data: <Specs lang={lang} type={data} floors={info?.floors} /> },
+      ]}
       map={
         <>
           <image href="/img/zones-masterplan.png" width={MAP_W} height={MAP_H} />

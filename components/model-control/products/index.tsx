@@ -1,7 +1,9 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import MapTools, { Upright, turnStyle, useMapTools } from "../map-tools";
+import { focusView } from "../map-tools/focus";
 import type { Lang } from "../types";
-import { MAP_H, MAP_VIEW, MAP_W, TYPE_NAMES, factLabel, type PickedType } from "../zones/data";
+import { MAP_H, MAP_VIEW, MAP_W, ZONES, TYPE_NAMES, factLabel, type PickedType } from "../zones/data";
 import TypePage from "../zones/type";
 import { BLOCKS } from "./blocks";
 import { PRODUCTS, hasPick, openPick, openProduct, productOf, type ProductSelection } from "./data";
@@ -39,6 +41,7 @@ type ProductsProps = {
 export default function Products({ lang, sel, onSel }: ProductsProps) {
   const t = T[lang];
   const { view } = sel;
+  const tools = useMapTools(false);
 
   if (view)
     return (
@@ -49,39 +52,50 @@ export default function Products({ lang, sel, onSel }: ProductsProps) {
 
   return (
     <section className="zones products">
-      <div className="zones-map">
+      <div className={`zones-map${tools.expanded ? " expanded" : ""}`} style={turnStyle(tools.turn)}>
         <svg
-          viewBox={MAP_VIEW}
+          viewBox={tools.focus ? focusView(BLOCKS.filter(isOn).map((b) => b.d), tools.turn) : MAP_VIEW}
           preserveAspectRatio="xMidYMid meet"
           role="group"
           aria-label={t.map}
           className={BLOCKS.some(isOn) ? "picked" : undefined}
         >
-          <image href="/img/products/masterplan.png" width={MAP_W} height={MAP_H} />
-          {BLOCKS.map((b) => {
-            const pick = { zone: b.zone, id: b.id };
-            return (
-              <path
-                key={`${b.zone}-${b.id}`}
-                d={b.d}
-                className={`products-block${isOn(pick) ? " on" : ""}`}
-                role="button"
-                tabIndex={0}
-                aria-pressed={isOn(pick)}
-                aria-label={`${TYPE_NAMES[lang][b.id]} — Zone ${b.zone}`}
-                onClick={() => onSel(openPick(sel, pick))}
-                onKeyDown={(e) => {
-                  if (e.key !== "Enter" && e.key !== " ") return;
-                  e.preventDefault();
-                  onSel(openPick(sel, pick));
-                }}
-              />
-            );
-          })}
+          <g className="map-spin">
+            <image href="/img/products/masterplan.png" width={MAP_W} height={MAP_H} />
+            {BLOCKS.map((b) => {
+              const pick = { zone: b.zone, id: b.id };
+              return (
+                <path
+                  key={`${b.zone}-${b.id}`}
+                  d={b.d}
+                  className={`products-block${isOn(pick) ? " on" : ""}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isOn(pick)}
+                  aria-label={`${TYPE_NAMES[lang][b.id]} — Zone ${b.zone}`}
+                  onClick={() => onSel(openPick(sel, pick))}
+                  onKeyDown={(e) => {
+                    if (e.key !== "Enter" && e.key !== " ") return;
+                    e.preventDefault();
+                    onSel(openPick(sel, pick));
+                  }}
+                />
+              );
+            })}
+            {tools.labels &&
+              ZONES.map((z) => (
+                <g key={z.id} className="map-zone" aria-hidden>
+                  <Upright x={z.x} y={z.y}>
+                    <circle cx={z.x} cy={z.y} r="16" />
+                    <text x={z.x} y={z.y + 6}>
+                      {z.id}
+                    </text>
+                  </Upright>
+                </g>
+              ))}
+          </g>
         </svg>
-        <span className="zones-north" aria-hidden>
-          N
-        </span>
+        <MapTools lang={lang} tools={tools} />
       </div>
 
       <div className="zones-info">

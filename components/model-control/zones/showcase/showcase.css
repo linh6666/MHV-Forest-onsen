@@ -137,12 +137,12 @@
 }
 
 .type-intro p {
-  max-width: calc(var(--u) * 20);
+  max-width: calc(var(--u) * 23);
   margin: 0;
   color: #2c4a45;
-  font-size: calc(var(--u) * 1.05);
+  font-size: calc(var(--u) * 0.95);
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.45;
 }
 
 .type-data dl {
@@ -244,6 +244,55 @@
   line-height: 1.6;
 }
 
+/* Bảng thông số kỹ thuật (tab Thông số căn) */
+.type-specs {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: calc(var(--u) * 1);
+  line-height: 1.35;
+  text-align: left;
+}
+
+.type-specs caption {
+  padding-bottom: calc(var(--u) * 0.5);
+  color: #a3492f;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.type-specs :is(th, td) {
+  padding: calc(var(--u) * 0.52) calc(var(--u) * 0.8);
+  font-weight: 500;
+}
+
+.type-specs :is(tbody th, tfoot td, thead td) {
+  padding-left: 0;
+}
+
+.type-specs thead th {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.type-specs thead th:nth-child(2) {
+  border-radius: 2px;
+  background: var(--fern);
+  color: #fff;
+}
+
+.type-specs tbody tr {
+  border-bottom: 1px solid #e6dfce;
+}
+
+.type-specs .none {
+  color: #6d7f7b;
+  font-weight: 400;
+}
+
 /* Bảng thấp cho trang ít số liệu, ảnh được cao hơn */
 .type-page.short {
   grid-template-rows: minmax(0, 1fr) calc(var(--u) * 17.6);
@@ -317,9 +366,18 @@
     height: 260px;
   }
 
+  /* Nhiều tab quá thì vuốt ngang */
   .type-tabs {
+    gap: 20px;
     min-width: 0;
+    max-width: 100%;
     padding: 4px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .type-tabs button {
+    flex: none;
   }
 
   .type-tabs button {
@@ -363,6 +421,14 @@
 
   .type-data dt {
     font-size: 13px;
+  }
+
+  .type-specs {
+    font-size: 13px;
+  }
+
+  .type-specs :is(th, td) {
+    padding: 8px;
   }
 
   .type-zones {
